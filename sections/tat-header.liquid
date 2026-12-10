@@ -8,6 +8,15 @@
 {%- if section.settings.show_topbar -%}
   <div class="tat-topbar">
     <div class="tat-container">
+      {%- if section.settings.announcement != blank -%}
+        <p class="tat-topbar__note">
+          {%- if section.settings.announcement_link != blank -%}
+            <a href="{{ section.settings.announcement_link }}">{{ section.settings.announcement | escape }}</a>
+          {%- else -%}
+            {{ section.settings.announcement | escape }}
+          {%- endif -%}
+        </p>
+      {%- endif -%}
       {%- if section.settings.phone != blank -%}
         <a href="tel:{{ section.settings.phone | remove: ' ' | remove: '-' }}">{{ section.settings.phone }}</a>
       {%- endif -%}
@@ -148,6 +157,8 @@
     { "type": "link_list", "id": "menu", "label": "Main menu", "default": "main-menu" },
     { "type": "link_list", "id": "utility_menu", "label": "Utility (top bar) menu" },
     { "type": "checkbox", "id": "show_topbar", "label": "Show top bar", "default": true },
+    { "type": "text", "id": "announcement", "label": "Top bar announcement" },
+    { "type": "url", "id": "announcement_link", "label": "Announcement link" },
     { "type": "text", "id": "phone", "label": "Phone in top bar", "default": "+1-857-770-1555" },
     { "type": "checkbox", "id": "sticky", "label": "Sticky header", "default": true },
     { "type": "header", "content": "Call to action" },

@@ -5,9 +5,11 @@
     "tat-header": {
       "type": "tat-header",
       "settings": {
-        "menu": "main-menu",
-        "utility_menu": "utility-menu",
+        "menu": "main-menu-v2",
+        "utility_menu": "utility-menu-v2",
         "show_topbar": true,
+        "announcement": "Buying for several sites or a whole team? Ask about volume pricing",
+        "announcement_link": "/pages/contact",
         "phone": "+1-857-770-1555",
         "sticky": true,
         "cta_label": "Book a Demo",
