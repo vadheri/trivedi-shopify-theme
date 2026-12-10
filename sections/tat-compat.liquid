@@ -1,0 +1,48 @@
+<section class="tat-section">
+  <div class="tat-container tat-compat">
+    <div>
+      {%- if section.settings.eyebrow != blank -%}<span class="tat-eyebrow">{{ section.settings.eyebrow | escape }}</span>{%- endif -%}
+      <h2 class="tat-h2">{{ section.settings.heading | escape }}</h2>
+      {%- if section.settings.text != blank -%}<p class="tat-lead">{{ section.settings.text | escape }}</p>{%- endif -%}
+      {%- if section.settings.btn_label != blank -%}<a class="tat-btn tat-btn--primary" href="{{ section.settings.btn_link | default: '/pages/compatibility' }}">{{ section.settings.btn_label | escape }}</a>{%- endif -%}
+    </div>
+    <table class="tat-spec tat-compat__table">
+      <thead><tr><th scope="col">{{ section.settings.col1 | escape }}</th><th scope="col">{{ section.settings.col2 | escape }}</th></tr></thead>
+      <tbody>
+        {%- for block in section.blocks -%}
+          <tr {{ block.shopify_attributes }}>
+            <th scope="row">{{ block.settings.software | escape }}</th>
+            <td><span class="tat-status tat-status--{{ block.settings.style }}">{{ block.settings.status | escape }}</span></td>
+          </tr>
+        {%- endfor -%}
+      </tbody>
+    </table>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "TAT compatibility table",
+  "settings": [
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "Compatibility" },
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Works with PlumSense, and other software." },
+    { "type": "textarea", "id": "text", "label": "Text" },
+    { "type": "text", "id": "btn_label", "label": "Button", "default": "See the compatibility list" },
+    { "type": "url", "id": "btn_link", "label": "Button link" },
+    { "type": "text", "id": "col1", "label": "Column 1 heading", "default": "Software" },
+    { "type": "text", "id": "col2", "label": "Column 2 heading", "default": "Status" }
+  ],
+  "blocks": [
+    { "type": "row", "name": "Row", "settings": [
+      { "type": "text", "id": "software", "label": "Software", "default": "PlumSense" },
+      { "type": "text", "id": "status", "label": "Status", "default": "Supported" },
+      { "type": "select", "id": "style", "label": "Status colour", "default": "ok", "options": [
+        { "value": "native", "label": "Native (blue)" },
+        { "value": "ok", "label": "Supported (green)" },
+        { "value": "pending", "label": "To confirm (grey)" }
+      ] }
+    ] }
+  ],
+  "presets": [ { "name": "TAT compatibility table" } ]
+}
+{% endschema %}

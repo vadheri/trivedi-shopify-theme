@@ -9,28 +9,28 @@
           "type": "menu",
           "settings": {
             "heading": "Shop",
-            "menu": "footer-shop"
+            "menu": "footer-shop-v2"
           }
         },
         "menu-2": {
           "type": "menu",
           "settings": {
             "heading": "Services",
-            "menu": "footer-services"
+            "menu": "footer-services-v2"
           }
         },
         "menu-3": {
           "type": "menu",
           "settings": {
             "heading": "Resources",
-            "menu": "footer-resources"
+            "menu": "footer-resources-v2"
           }
         },
         "menu-4": {
           "type": "menu",
           "settings": {
-            "heading": "Support",
-            "menu": "footer-support"
+            "heading": "Company",
+            "menu": "footer-company"
           }
         }
       },
@@ -41,7 +41,9 @@
         "menu-4"
       ],
       "settings": {
-        "legal_menu": "footer-legal"
+        "legal_menu": "footer-legal",
+        "show_newsletter": false,
+        "copyright": "Trivedi Advanced Technologies LLC"
       }
     }
   },
