@@ -1,0 +1,38 @@
+<section class="tat-section{% if section.settings.alt_bg %} tat-section--alt{% endif %}">
+  <div class="tat-container">
+    <div class="tat-center">
+      {%- if section.settings.eyebrow != blank -%}<span class="tat-eyebrow">{{ section.settings.eyebrow | escape }}</span>{%- endif -%}
+      {%- if section.settings.heading != blank -%}<h2 class="tat-h2">{{ section.settings.heading | escape }}</h2>{%- endif -%}
+      {%- if section.settings.text != blank -%}<p class="tat-lead">{{ section.settings.text | escape }}</p>{%- endif -%}
+    </div>
+    <ol class="tat-steps">
+      {%- for block in section.blocks -%}
+        <li class="tat-step" {{ block.shopify_attributes }}>
+          <span class="tat-step__num" aria-hidden="true">{{ forloop.index | prepend: '0' | slice: -2, 2 }}</span>
+          <h3 class="tat-card__title">{{ block.settings.title | escape }}</h3>
+          <p class="tat-card__text">{{ block.settings.text | escape }}</p>
+        </li>
+      {%- endfor -%}
+    </ol>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "TAT steps",
+  "max_blocks": 6,
+  "settings": [
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "How it works" },
+    { "type": "text", "id": "heading", "label": "Heading" },
+    { "type": "textarea", "id": "text", "label": "Intro" },
+    { "type": "checkbox", "id": "alt_bg", "label": "Light blue background", "default": true }
+  ],
+  "blocks": [
+    { "type": "step", "name": "Step", "settings": [
+      { "type": "text", "id": "title", "label": "Title", "default": "Step title" },
+      { "type": "textarea", "id": "text", "label": "Text" }
+    ] }
+  ],
+  "presets": [ { "name": "TAT steps" } ]
+}
+{% endschema %}
