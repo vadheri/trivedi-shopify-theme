@@ -1,0 +1,27 @@
+{
+  "sections": {
+    "hero": {
+      "type": "tat-page-hero",
+      "settings": {
+        "eyebrow": "Services",
+        "btn_label": "Talk to an expert",
+        "btn_link": "/pages/book-demo"
+      }
+    },
+    "content": {
+      "type": "tat-page-content",
+      "settings": {}
+    },
+    "cta": {
+      "type": "tat-cta-band",
+      "settings": {
+        "pad_top": 0
+      }
+    }
+  },
+  "order": [
+    "hero",
+    "content",
+    "cta"
+  ]
+}

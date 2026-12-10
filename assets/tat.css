@@ -1,0 +1,234 @@
+/* Trivedi Advanced Technologies – custom sections (layout pattern inspired by tive.com)
+   Dawn sets html { font-size: 62.5% } so 1rem = 10px. */
+:root {
+  --tat-blue: #0077b6;
+  --tat-blue-dark: #005a8c;
+  --tat-navy: #0b1f33;
+  --tat-navy-2: #12304d;
+  --tat-sky: #e8f3fa;
+  --tat-accent: #36c2f0;
+  --tat-text: #0b1f33;
+  --tat-muted: #51637a;
+  --tat-border: #dbe5ee;
+  --tat-radius: 12px;
+  --tat-max: 128rem;
+}
+
+.tat-container { max-width: var(--tat-max); margin: 0 auto; padding: 0 2rem; }
+@media (min-width: 990px) { .tat-container { padding: 0 4rem; } }
+
+.tat-eyebrow { display: inline-block; font-size: 1.3rem; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; color: var(--tat-blue); margin-bottom: 1.2rem; }
+.tat-dark .tat-eyebrow { color: var(--tat-accent); }
+.tat-h1 { font-size: clamp(3.4rem, 5vw, 5.8rem); line-height: 1.08; letter-spacing: -.02em; margin: 0 0 2rem; }
+.tat-h2 { font-size: clamp(2.8rem, 3.4vw, 4.2rem); line-height: 1.15; letter-spacing: -.015em; margin: 0 0 1.6rem; }
+.tat-lead { font-size: 1.8rem; line-height: 1.6; color: var(--tat-muted); margin: 0 0 3rem; }
+.tat-dark .tat-lead { color: rgba(255,255,255,.78); }
+.tat-section { padding: 8rem 0; }
+@media (max-width: 749px) { .tat-section { padding: 5.6rem 0; } }
+.tat-center { text-align: center; }
+.tat-center .tat-lead { max-width: 72rem; margin-left: auto; margin-right: auto; }
+
+/* Buttons */
+.tat-btn { display: inline-flex; align-items: center; justify-content: center; gap: .8rem; padding: 1.4rem 2.6rem; border-radius: 6px; font-size: 1.5rem; font-weight: 600; text-decoration: none; transition: background .2s, color .2s, border-color .2s, transform .2s; border: 2px solid transparent; cursor: pointer; line-height: 1.2; }
+.tat-btn:hover { transform: translateY(-1px); }
+.tat-btn--primary { background: var(--tat-blue); color: #fff; }
+.tat-btn--primary:hover { background: var(--tat-blue-dark); }
+.tat-btn--outline { border-color: currentColor; color: var(--tat-text); background: transparent; }
+.tat-dark .tat-btn--outline { color: #fff; }
+.tat-btn--white { background: #fff; color: var(--tat-blue); }
+.tat-btn:focus-visible { outline: 3px solid var(--tat-accent); outline-offset: 2px; }
+.tat-btn-row { display: flex; flex-wrap: wrap; gap: 1.2rem; }
+.tat-center .tat-btn-row { justify-content: center; }
+
+/* ---------- Header ---------- */
+.tat-topbar { background: var(--tat-navy); color: rgba(255,255,255,.85); font-size: 1.3rem; }
+.tat-topbar .tat-container { display: flex; justify-content: flex-end; gap: 2.4rem; padding-top: .7rem; padding-bottom: .7rem; }
+.tat-topbar a { color: inherit; text-decoration: none; }
+.tat-topbar a:hover { color: #fff; text-decoration: underline; }
+@media (max-width: 749px) { .tat-topbar { display: none; } }
+
+.tat-header { background: #fff; border-bottom: 1px solid var(--tat-border); position: relative; z-index: 20; }
+.tat-header__inner { display: flex; align-items: center; gap: 3.2rem; min-height: 7.6rem; }
+.tat-header__logo img { display: block; height: auto; }
+.tat-header__logo-text { font-size: 2rem; font-weight: 700; color: var(--tat-blue); text-decoration: none; }
+.tat-nav { flex: 1; }
+.tat-nav > ul { display: flex; gap: .4rem; list-style: none; margin: 0; padding: 0; }
+.tat-nav li { position: relative; }
+.tat-nav__link, .tat-nav summary { display: flex; align-items: center; gap: .5rem; padding: 1rem 1.2rem; font-size: 1.5rem; font-weight: 500; color: var(--tat-text); text-decoration: none; cursor: pointer; list-style: none; border-radius: 6px; }
+.tat-nav summary::-webkit-details-marker { display: none; }
+.tat-nav__link:hover, .tat-nav summary:hover, .tat-nav details[open] > summary { color: var(--tat-blue); background: var(--tat-sky); }
+.tat-nav summary svg { width: 1rem; transition: transform .2s; }
+.tat-nav details[open] summary svg { transform: rotate(180deg); }
+.tat-dropdown { position: absolute; top: calc(100% + .8rem); left: 0; min-width: 26rem; background: #fff; border: 1px solid var(--tat-border); border-radius: var(--tat-radius); box-shadow: 0 18px 40px rgba(11,31,51,.12); padding: 1.2rem; list-style: none; margin: 0; }
+.tat-dropdown a { display: block; padding: 1rem 1.2rem; border-radius: 8px; color: var(--tat-text); text-decoration: none; font-size: 1.45rem; }
+.tat-dropdown a:hover { background: var(--tat-sky); color: var(--tat-blue); }
+.tat-dropdown .tat-dropdown__sub { padding-left: 1.2rem; }
+.tat-dropdown .tat-dropdown__sub a { font-size: 1.35rem; color: var(--tat-muted); }
+.tat-header__actions { display: flex; align-items: center; gap: 1.2rem; }
+.tat-icon-btn { display: inline-flex; align-items: center; justify-content: center; width: 4.4rem; height: 4.4rem; border-radius: 50%; color: var(--tat-text); position: relative; background: none; border: 0; cursor: pointer; }
+.tat-icon-btn:hover { background: var(--tat-sky); color: var(--tat-blue); }
+.tat-icon-btn svg { width: 2.2rem; height: 2.2rem; }
+.tat-cart-count { position: absolute; top: .2rem; right: .2rem; background: var(--tat-blue); color: #fff; font-size: 1.1rem; min-width: 1.8rem; height: 1.8rem; border-radius: 1rem; display: flex; align-items: center; justify-content: center; padding: 0 .4rem; }
+.tat-burger { display: none; }
+.section-header:has(.tat-header.is-sticky) { position: sticky; top: 0; z-index: 30; }
+
+@media (max-width: 1099px) {
+  .tat-nav, .tat-header__demo { display: none; }
+  .tat-burger { display: inline-flex; }
+  .tat-header__inner { justify-content: space-between; }
+}
+.tat-mobile { display: none; border-top: 1px solid var(--tat-border); padding: 1.6rem 2rem 2.4rem; background: #fff; }
+.tat-mobile.is-open { display: block; }
+.tat-mobile ul { list-style: none; margin: 0; padding: 0; }
+.tat-mobile li a, .tat-mobile summary { display: block; padding: 1.2rem 0; font-size: 1.6rem; color: var(--tat-text); text-decoration: none; border-bottom: 1px solid var(--tat-border); cursor: pointer; }
+.tat-mobile details ul { padding-left: 1.6rem; }
+.tat-mobile .tat-btn { width: 100%; margin-top: 2rem; }
+
+/* ---------- Hero ---------- */
+.tat-hero { position: relative; overflow: hidden; color: #fff; background: radial-gradient(1200px 600px at 85% 20%, rgba(54,194,240,.22), transparent 60%), linear-gradient(135deg, var(--tat-navy) 0%, var(--tat-navy-2) 55%, #0a4a73 100%); }
+.tat-hero__grid { display: grid; grid-template-columns: 1.1fr .9fr; gap: 4rem; align-items: center; padding: 9rem 0 7rem; }
+.tat-hero h1 { color: #fff; }
+.tat-hero__media { position: relative; display: flex; justify-content: center; }
+.tat-hero__media::before { content: ""; position: absolute; inset: 8% 8%; border-radius: 50%; background: radial-gradient(circle, rgba(54,194,240,.35), transparent 70%); filter: blur(10px); }
+.tat-hero__media img { position: relative; width: 100%; max-width: 46rem; height: auto; border-radius: 24px; }
+.tat-hero__strip { display: grid; grid-template-columns: repeat(4, 1fr); border-top: 1px solid rgba(255,255,255,.14); }
+.tat-hero__strip a, .tat-hero__strip div { display: flex; gap: 1.2rem; align-items: flex-start; padding: 2.4rem 2rem 2.8rem 0; color: rgba(255,255,255,.88); text-decoration: none; font-size: 1.45rem; line-height: 1.45; }
+.tat-hero__strip a:hover { color: #fff; }
+.tat-hero__strip strong { display: block; color: #fff; font-size: 1.6rem; margin-bottom: .3rem; }
+.tat-hero__dot { flex: none; width: .9rem; height: .9rem; border-radius: 50%; background: var(--tat-accent); margin-top: .6rem; }
+@media (max-width: 989px) {
+  .tat-hero__grid { grid-template-columns: 1fr; padding: 6rem 0 4rem; }
+  .tat-hero__media { order: -1; }
+  .tat-hero__media img { max-width: 30rem; }
+  .tat-hero__strip { grid-template-columns: 1fr 1fr; }
+}
+@media (max-width: 549px) { .tat-hero__strip { grid-template-columns: 1fr; } .tat-hero__strip a, .tat-hero__strip div { padding: 1.6rem 0; } }
+
+/* Simple page hero */
+.tat-pagehero { background: linear-gradient(135deg, var(--tat-navy), #0a4a73); color: #fff; padding: 7rem 0 6rem; }
+.tat-pagehero h1 { color: #fff; margin-bottom: 1.2rem; }
+.tat-pagehero .tat-lead { color: rgba(255,255,255,.8); margin-bottom: 0; max-width: 72rem; }
+.tat-pagehero .tat-btn-row { margin-top: 2.8rem; }
+
+/* ---------- Logo strip ---------- */
+.tat-logos { padding: 5rem 0; border-bottom: 1px solid var(--tat-border); }
+.tat-logos__title { text-align: center; font-size: 1.5rem; color: var(--tat-muted); margin: 0 0 3rem; font-weight: 500; }
+.tat-logos__row { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 2.4rem 5.6rem; }
+.tat-logos__row img { max-height: 4.4rem; width: auto; filter: grayscale(1); opacity: .7; transition: .2s; }
+.tat-logos__row img:hover { filter: none; opacity: 1; }
+.tat-logos__name { font-size: 1.8rem; font-weight: 700; color: #9aa9b8; letter-spacing: .02em; }
+
+/* ---------- Stats ---------- */
+.tat-stats__grid { display: grid; grid-template-columns: repeat(var(--cols, 4), 1fr); gap: 2.4rem; }
+.tat-stat { padding: 3.2rem 2.4rem; border-radius: var(--tat-radius); background: var(--tat-sky); }
+.tat-dark .tat-stat { background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.1); }
+.tat-stat__value { font-size: clamp(3.4rem, 4vw, 4.8rem); font-weight: 700; color: var(--tat-blue); line-height: 1; margin-bottom: 1rem; letter-spacing: -.02em; }
+.tat-dark .tat-stat__value { color: var(--tat-accent); }
+.tat-stat__label { font-size: 1.5rem; color: var(--tat-muted); line-height: 1.45; }
+.tat-dark .tat-stat__label { color: rgba(255,255,255,.75); }
+@media (max-width: 989px) { .tat-stats__grid { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 479px) { .tat-stats__grid { grid-template-columns: 1fr; } }
+
+/* ---------- Feature rows ---------- */
+.tat-frow { display: grid; grid-template-columns: 1fr 1fr; gap: 6rem; align-items: center; }
+.tat-frow + .tat-frow { margin-top: 9rem; }
+.tat-frow--reverse .tat-frow__media { order: 2; }
+.tat-frow__media { border-radius: 20px; overflow: hidden; background: var(--tat-sky); aspect-ratio: 4 / 3; display: flex; align-items: center; justify-content: center; }
+.tat-frow__media img { width: 100%; height: 100%; object-fit: cover; }
+.tat-frow__media--contain img { object-fit: contain; padding: 3rem; }
+.tat-frow__media .placeholder-svg { width: 70%; height: auto; fill: #9fb6c9; }
+.tat-checks { list-style: none; padding: 0; margin: 0 0 3rem; display: grid; gap: 1.4rem; }
+.tat-checks li { display: flex; gap: 1.2rem; font-size: 1.6rem; line-height: 1.5; color: var(--tat-text); }
+.tat-checks li::before { content: ""; flex: none; width: 2.2rem; height: 2.2rem; border-radius: 50%; background: var(--tat-blue) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3'%3E%3Cpath d='M5 12l5 5L20 7'/%3E%3C/svg%3E") center / 60% no-repeat; margin-top: .1rem; }
+.tat-rte p { font-size: 1.7rem; line-height: 1.65; color: var(--tat-muted); }
+@media (max-width: 989px) {
+  .tat-frow { grid-template-columns: 1fr; gap: 3.2rem; }
+  .tat-frow--reverse .tat-frow__media { order: 0; }
+  .tat-frow + .tat-frow { margin-top: 6rem; }
+}
+
+/* ---------- Cards ---------- */
+.tat-cards { display: grid; grid-template-columns: repeat(var(--cols, 3), 1fr); gap: 2.4rem; margin-top: 4.8rem; }
+.tat-card { display: flex; flex-direction: column; background: #fff; border: 1px solid var(--tat-border); border-radius: var(--tat-radius); overflow: hidden; text-decoration: none; color: var(--tat-text); transition: box-shadow .2s, transform .2s; }
+.tat-card:hover { box-shadow: 0 16px 36px rgba(11,31,51,.1); transform: translateY(-3px); }
+.tat-card__media { aspect-ratio: 16 / 10; background: var(--tat-sky); overflow: hidden; display: flex; align-items: center; justify-content: center; }
+.tat-card__media img { width: 100%; height: 100%; object-fit: cover; }
+.tat-card__media--contain img { object-fit: contain; padding: 2rem; }
+.tat-card__icon { width: 5.2rem; height: 5.2rem; border-radius: 12px; background: var(--tat-sky); color: var(--tat-blue); display: flex; align-items: center; justify-content: center; margin-bottom: 2rem; }
+.tat-card__icon svg { width: 2.6rem; height: 2.6rem; }
+.tat-card__body { padding: 2.8rem; display: flex; flex-direction: column; flex: 1; }
+.tat-card__title { font-size: 2rem; margin: 0 0 1rem; line-height: 1.3; }
+.tat-card__text { font-size: 1.5rem; line-height: 1.6; color: var(--tat-muted); margin: 0 0 2rem; flex: 1; }
+.tat-card__link { font-weight: 600; font-size: 1.5rem; color: var(--tat-blue); }
+.tat-card__price { font-weight: 700; font-size: 1.8rem; margin-bottom: 1.6rem; }
+.tat-section--alt { background: #f5f9fc; }
+@media (max-width: 989px) { .tat-cards { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 599px) { .tat-cards { grid-template-columns: 1fr; } }
+
+/* ---------- CTA band ---------- */
+.tat-cta { background: linear-gradient(120deg, var(--tat-blue) 0%, #0a4a73 100%); color: #fff; border-radius: 24px; padding: 6.4rem 4rem; text-align: center; position: relative; overflow: hidden; }
+.tat-cta::after { content: ""; position: absolute; right: -10rem; top: -10rem; width: 34rem; height: 34rem; border-radius: 50%; background: rgba(255,255,255,.07); }
+.tat-cta h2 { color: #fff; }
+.tat-cta p { font-size: 1.8rem; color: rgba(255,255,255,.85); margin: 0 auto 3rem; max-width: 64rem; }
+.tat-cta .tat-btn-row { justify-content: center; position: relative; z-index: 1; }
+.tat-cta .tat-btn--outline { color: #fff; }
+
+/* ---------- Spec table ---------- */
+.tat-spec { width: 100%; border-collapse: collapse; border: 1px solid var(--tat-border); border-radius: var(--tat-radius); overflow: hidden; font-size: 1.55rem; }
+.tat-spec th, .tat-spec td { text-align: left; padding: 1.6rem 2rem; border-bottom: 1px solid var(--tat-border); vertical-align: top; line-height: 1.55; }
+.tat-spec th { width: 34%; background: #f5f9fc; font-weight: 600; color: var(--tat-text); }
+.tat-spec td { color: var(--tat-muted); }
+.tat-spec tr:last-child th, .tat-spec tr:last-child td { border-bottom: 0; }
+.tat-spec-wrap { max-width: 96rem; margin: 4rem auto 0; }
+.tat-downloads { display: flex; flex-wrap: wrap; gap: 1.2rem; justify-content: center; margin-top: 3.2rem; }
+
+/* ---------- Forms ---------- */
+.tat-form-grid { display: grid; grid-template-columns: 1fr 1.1fr; gap: 6rem; align-items: start; }
+.tat-form { background: #fff; border: 1px solid var(--tat-border); border-radius: 20px; padding: 4rem; box-shadow: 0 20px 50px rgba(11,31,51,.08); }
+.tat-form__row { display: grid; grid-template-columns: 1fr 1fr; gap: 1.6rem; }
+.tat-field { display: flex; flex-direction: column; gap: .6rem; margin-bottom: 1.8rem; }
+.tat-field label { font-size: 1.4rem; font-weight: 600; color: var(--tat-text); }
+.tat-field input, .tat-field select, .tat-field textarea { font: inherit; font-size: 1.5rem; padding: 1.3rem 1.4rem; border: 1px solid #c4d3e0; border-radius: 8px; background: #fff; color: var(--tat-text); width: 100%; box-sizing: border-box; }
+.tat-field input:focus, .tat-field select:focus, .tat-field textarea:focus { outline: 2px solid var(--tat-blue); outline-offset: 0; border-color: var(--tat-blue); }
+.tat-form .tat-btn { width: 100%; }
+.tat-form__note { font-size: 1.3rem; color: var(--tat-muted); margin-top: 1.4rem; }
+.tat-alert { padding: 1.4rem 1.6rem; border-radius: 8px; margin-bottom: 2rem; font-size: 1.5rem; }
+.tat-alert--ok { background: #e6f6ec; color: #17633a; }
+.tat-alert--err { background: #fdecec; color: #9b1c1c; }
+@media (max-width: 989px) { .tat-form-grid { grid-template-columns: 1fr; gap: 4rem; } }
+@media (max-width: 599px) { .tat-form__row { grid-template-columns: 1fr; } .tat-form { padding: 2.4rem; } }
+
+/* ---------- Footer ---------- */
+.tat-footer { background: var(--tat-navy); color: rgba(255,255,255,.75); font-size: 1.45rem; }
+.tat-footer a { color: rgba(255,255,255,.75); text-decoration: none; }
+.tat-footer a:hover { color: #fff; text-decoration: underline; }
+.tat-footer__news { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 2.4rem; padding: 4.8rem 0; border-bottom: 1px solid rgba(255,255,255,.1); }
+.tat-footer__news h2 { color: #fff; font-size: 2.4rem; margin: 0 0 .4rem; }
+.tat-footer__news p { margin: 0; }
+.tat-footer__news form { display: flex; gap: 1rem; flex: 1; max-width: 48rem; min-width: 28rem; }
+.tat-footer__news input[type=email] { flex: 1; padding: 1.3rem 1.6rem; border-radius: 6px; border: 1px solid rgba(255,255,255,.2); background: rgba(255,255,255,.06); color: #fff; font: inherit; }
+.tat-footer__news input::placeholder { color: rgba(255,255,255,.55); }
+.tat-footer__main { display: grid; grid-template-columns: 1.4fr repeat(4, 1fr); gap: 4rem; padding: 5.6rem 0; }
+.tat-footer__brand img { max-width: 22rem; height: auto; margin-bottom: 2rem; }
+.tat-footer__brand p { line-height: 1.6; margin: 0 0 1.2rem; }
+.tat-footer h3 { color: #fff; font-size: 1.5rem; letter-spacing: .06em; text-transform: uppercase; margin: 0 0 1.8rem; }
+.tat-footer ul { list-style: none; padding: 0; margin: 0; display: grid; gap: 1.1rem; }
+.tat-footer__social { display: flex; gap: 1.2rem; margin-top: 2rem; }
+.tat-footer__social a { width: 3.8rem; height: 3.8rem; border-radius: 50%; border: 1px solid rgba(255,255,255,.2); display: flex; align-items: center; justify-content: center; }
+.tat-footer__social svg { width: 1.8rem; height: 1.8rem; fill: currentColor; }
+.tat-footer__legal { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 1.6rem; padding: 2.4rem 0; border-top: 1px solid rgba(255,255,255,.1); font-size: 1.3rem; }
+.tat-footer__legal ul { display: flex; flex-wrap: wrap; gap: 2rem; }
+@media (max-width: 989px) { .tat-footer__main { grid-template-columns: 1fr 1fr; } .tat-footer__brand { grid-column: 1 / -1; } }
+@media (max-width: 499px) { .tat-footer__main { grid-template-columns: 1fr; } }
+
+.visually-hidden-tat { position: absolute !important; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.tat-cards:has(> :only-child) { grid-template-columns: minmax(0, 40rem); justify-content: center; }
+@media (max-width: 749px) {
+  .tat-header__inner { gap: 1.2rem; min-height: 6.4rem; }
+  .tat-header__logo img { max-width: 15rem; width: 15rem !important; height: auto; }
+  .tat-header__actions { gap: .2rem; }
+  .tat-footer__news form { min-width: 0; width: 100%; max-width: none; }
+  .tat-footer__news form .tat-btn { padding-left: 1.6rem; padding-right: 1.6rem; }
+}
+.tat-footer__news input[type=email] { min-width: 0; }
+.tat-rte a { color: var(--tat-blue); }

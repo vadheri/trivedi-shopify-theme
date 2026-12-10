@@ -1,0 +1,22 @@
+{
+  "sections": {
+    "hero": {
+      "type": "tat-page-hero",
+      "settings": {
+        "eyebrow": "Support",
+        "heading": "Track your order",
+        "text": "Sign in to your account to see order status and delivery tracking, or use the link in your shipping confirmation email.",
+        "btn_label": "Sign in to track",
+        "btn_link": "/account"
+      }
+    },
+    "content": {
+      "type": "tat-page-content",
+      "settings": {}
+    }
+  },
+  "order": [
+    "hero",
+    "content"
+  ]
+}

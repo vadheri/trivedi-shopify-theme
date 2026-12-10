@@ -1,0 +1,21 @@
+{
+  "_note": "Source: 'TAT - Dishpuck D700 - Amisha 1.1.pdf'. Create as DRAFT via productCreate; price/SKU/inventory to be confirmed by Trivedi. Assign theme template suffix 'dishpuck'.",
+  "title": "Dishpuck D700",
+  "handle": "dishpuck-d700",
+  "status": "DRAFT",
+  "vendor": "Trivedi Advanced Technologies",
+  "productType": "Temperature Monitor",
+  "templateSuffix": "dishpuck",
+  "tags": ["dishwasher", "temperature-monitoring", "haccp", "food-safety", "ble", "lora"],
+  "options": ["Connectivity"],
+  "variants": [
+    { "Connectivity": "BLE", "price": "TBD", "sku": "TBD" },
+    { "Connectivity": "LoRa", "price": "TBD", "sku": "TBD" }
+  ],
+  "seo": {
+    "title": "Dishpuck D700 Wireless Dishwasher Temperature Monitor | Trivedi",
+    "description": "Dishpuck D700 records the peak surface temperature of every commercial dishwasher cycle and sends it to your phone. BLE/LoRa, IP67, ±0.5°C, 2+ year battery."
+  },
+  "image": "assets/dishpuck-d700.png (alt: Dishpuck D700 wireless dishwasher temperature monitor)",
+  "descriptionHtml": "<p>Dishpuck D700 is a wireless temperature monitoring device designed to verify that commercial dishwashers consistently reach the temperatures required for effective cleaning and sanitization.</p><p>Designed to sit in the dishwasher, it rides through the wash and rinse, captures the highest surface temperature reached and sends the reading to your phone over a secure wireless link.</p><p>With automated monitoring and digital record-keeping, Dishpuck reduces manual effort, minimizes recording errors and helps commercial kitchens stay inspection-ready and maintain HACCP compliance.</p><h3>Key features</h3><ul><li><strong>Wireless connectivity:</strong> sends temperature readings directly to iOS and Android devices.</li><li><strong>Flexible connectivity options:</strong> available in BLE and LoRa models.</li><li><strong>Built-in data logger:</strong> automatically captures and stores temperature readings.</li><li><strong>Extended battery life:</strong> up to 2 years.</li><li><strong>Peak temperature recording:</strong> locks in the maximum surface temperature reached during every dishwasher cycle.</li></ul>"
+}

@@ -1,0 +1,158 @@
+{%- comment -%}
+  TAT header: utility bar + main nav (dropdowns from the selected menu) + "Book a Demo" CTA.
+  Menus are managed in Shopify Admin > Content > Menus (handles: main-menu, utility-menu).
+{%- endcomment -%}
+{%- assign main_menu = linklists[section.settings.menu] -%}
+{%- assign utility_menu = linklists[section.settings.utility_menu] -%}
+
+{%- if section.settings.show_topbar -%}
+  <div class="tat-topbar">
+    <div class="tat-container">
+      {%- if section.settings.phone != blank -%}
+        <a href="tel:{{ section.settings.phone | remove: ' ' | remove: '-' }}">{{ section.settings.phone }}</a>
+      {%- endif -%}
+      {%- for link in utility_menu.links -%}
+        <a href="{{ link.url }}">{{ link.title | escape }}</a>
+      {%- endfor -%}
+      {%- if shop.customer_accounts_enabled -%}
+        <a href="{{ routes.account_url }}">{% if customer %}My account{% else %}Sign in{% endif %}</a>
+      {%- endif -%}
+    </div>
+  </div>
+{%- endif -%}
+
+<header class="tat-header{% if section.settings.sticky %} is-sticky{% endif %}" id="tat-header">
+  <div class="tat-container tat-header__inner">
+    <a href="{{ routes.root_url }}" class="tat-header__logo" aria-label="{{ shop.name | escape }} home">
+      {%- if section.settings.logo != blank -%}
+        {{ section.settings.logo | image_url: width: 500 | image_tag: width: section.settings.logo_width, height: nil, alt: shop.name, loading: 'eager', style: 'width:' | append: section.settings.logo_width | append: 'px' }}
+      {%- else -%}
+        <img src="{{ 'tat-logo.png' | asset_url }}" alt="{{ shop.name | escape }}" width="{{ section.settings.logo_width }}" height="{{ section.settings.logo_width | times: 123 | divided_by: 539 }}">
+      {%- endif -%}
+    </a>
+
+    <nav class="tat-nav" aria-label="Main">
+      <ul>
+        {%- for link in main_menu.links -%}
+          <li>
+            {%- if link.links.size > 0 -%}
+              <details class="tat-nav__dd">
+                <summary>
+                  {{ link.title | escape }}
+                  <svg viewBox="0 0 10 6" aria-hidden="true"><path d="M1 1l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>
+                </summary>
+                <ul class="tat-dropdown">
+                  {%- if link.url != '#' and link.url != blank -%}
+                    <li><a href="{{ link.url }}"><strong>All {{ link.title | escape }}</strong></a></li>
+                  {%- endif -%}
+                  {%- for child in link.links -%}
+                    <li>
+                      <a href="{{ child.url }}"{% if child.current %} aria-current="page"{% endif %}>{{ child.title | escape }}</a>
+                      {%- if child.links.size > 0 -%}
+                        <ul class="tat-dropdown__sub">
+                          {%- for grand in child.links -%}
+                            <li><a href="{{ grand.url }}">{{ grand.title | escape }}</a></li>
+                          {%- endfor -%}
+                        </ul>
+                      {%- endif -%}
+                    </li>
+                  {%- endfor -%}
+                </ul>
+              </details>
+            {%- else -%}
+              <a class="tat-nav__link" href="{{ link.url }}"{% if link.current %} aria-current="page"{% endif %}>{{ link.title | escape }}</a>
+            {%- endif -%}
+          </li>
+        {%- endfor -%}
+      </ul>
+    </nav>
+
+    <div class="tat-header__actions">
+      <a href="{{ routes.search_url }}" class="tat-icon-btn" aria-label="Search">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+      </a>
+      <a href="{{ routes.cart_url }}" class="tat-icon-btn" aria-label="Cart, {{ cart.item_count }} items">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 4h2l2.4 11.2a2 2 0 0 0 2 1.6h7.7a2 2 0 0 0 2-1.5L21 8H6"/><circle cx="10" cy="20" r="1.4"/><circle cx="17" cy="20" r="1.4"/></svg>
+        {%- if cart.item_count > 0 -%}<span class="tat-cart-count">{{ cart.item_count }}</span>{%- endif -%}
+      </a>
+      {%- if section.settings.cta_label != blank -%}
+        <a href="{{ section.settings.cta_link | default: '/pages/book-demo' }}" class="tat-btn tat-btn--primary tat-header__demo">{{ section.settings.cta_label | escape }}</a>
+      {%- endif -%}
+      <button type="button" class="tat-icon-btn tat-burger" aria-controls="tat-mobile" aria-expanded="false" aria-label="Open menu">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+      </button>
+    </div>
+  </div>
+
+  <div class="tat-mobile" id="tat-mobile">
+    <ul>
+      {%- for link in main_menu.links -%}
+        <li>
+          {%- if link.links.size > 0 -%}
+            <details>
+              <summary>{{ link.title | escape }}</summary>
+              <ul>
+                {%- for child in link.links -%}
+                  <li><a href="{{ child.url }}">{{ child.title | escape }}</a></li>
+                {%- endfor -%}
+              </ul>
+            </details>
+          {%- else -%}
+            <a href="{{ link.url }}">{{ link.title | escape }}</a>
+          {%- endif -%}
+        </li>
+      {%- endfor -%}
+      {%- for link in utility_menu.links -%}
+        <li><a href="{{ link.url }}">{{ link.title | escape }}</a></li>
+      {%- endfor -%}
+    </ul>
+    {%- if section.settings.cta_label != blank -%}
+      <a href="{{ section.settings.cta_link | default: '/pages/book-demo' }}" class="tat-btn tat-btn--primary">{{ section.settings.cta_label | escape }}</a>
+    {%- endif -%}
+  </div>
+</header>
+
+<script>
+  (function () {
+    var header = document.getElementById('tat-header');
+    if (!header) return;
+    var btn = header.querySelector('.tat-burger');
+    var panel = document.getElementById('tat-mobile');
+    btn && btn.addEventListener('click', function () {
+      var open = panel.classList.toggle('is-open');
+      btn.setAttribute('aria-expanded', open);
+    });
+    // Close desktop dropdowns when clicking outside or opening another one
+    var dds = header.querySelectorAll('.tat-nav__dd');
+    dds.forEach(function (d) {
+      d.addEventListener('toggle', function () {
+        if (d.open) dds.forEach(function (o) { if (o !== d) o.open = false; });
+      });
+    });
+    document.addEventListener('click', function (e) {
+      if (!e.target.closest('.tat-nav__dd')) dds.forEach(function (d) { d.open = false; });
+    });
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape') dds.forEach(function (d) { d.open = false; });
+    });
+  })();
+</script>
+
+{% schema %}
+{
+  "name": "TAT header",
+  "class": "section-header",
+  "settings": [
+    { "type": "image_picker", "id": "logo", "label": "Logo" },
+    { "type": "range", "id": "logo_width", "label": "Logo width", "min": 120, "max": 320, "step": 10, "unit": "px", "default": 210 },
+    { "type": "link_list", "id": "menu", "label": "Main menu", "default": "main-menu" },
+    { "type": "link_list", "id": "utility_menu", "label": "Utility (top bar) menu" },
+    { "type": "checkbox", "id": "show_topbar", "label": "Show top bar", "default": true },
+    { "type": "text", "id": "phone", "label": "Phone in top bar", "default": "+1-857-770-1555" },
+    { "type": "checkbox", "id": "sticky", "label": "Sticky header", "default": true },
+    { "type": "header", "content": "Call to action" },
+    { "type": "text", "id": "cta_label", "label": "Button label", "default": "Book a Demo" },
+    { "type": "url", "id": "cta_link", "label": "Button link" }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,11 @@
+{
+  "sections": {
+    "form": {
+      "type": "tat-demo-form",
+      "settings": {}
+    }
+  },
+  "order": [
+    "form"
+  ]
+}

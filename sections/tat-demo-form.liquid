@@ -1,0 +1,89 @@
+{%- comment -%}
+  Book a Demo form. Uses Shopify's native contact form: submissions are emailed to the
+  store's sender/contact email (Settings > Notifications) and protected by Shopify's built-in
+  bot protection. No third-party scripts or API keys.
+{%- endcomment -%}
+<section class="tat-section tat-section--alt">
+  <div class="tat-container tat-form-grid">
+    <div>
+      {%- if section.settings.eyebrow != blank -%}<span class="tat-eyebrow">{{ section.settings.eyebrow | escape }}</span>{%- endif -%}
+      <h2 class="tat-h2">{{ section.settings.heading | escape }}</h2>
+      {%- if section.settings.text != blank -%}<p class="tat-lead">{{ section.settings.text | escape }}</p>{%- endif -%}
+      {%- if section.settings.bullets != blank -%}
+        <ul class="tat-checks">
+          {%- assign lines = section.settings.bullets | newline_to_br | split: '<br />' -%}
+          {%- for line in lines -%}{%- assign l = line | strip -%}{%- if l != blank -%}<li>{{ l | escape }}</li>{%- endif -%}{%- endfor -%}
+        </ul>
+      {%- endif -%}
+      <p class="tat-rte" style="font-size:1.6rem">
+        {%- if section.settings.phone != blank -%}Call us: <a href="tel:{{ section.settings.phone | remove: '-' | remove: ' ' }}">{{ section.settings.phone }}</a><br>{%- endif -%}
+        {%- if section.settings.email != blank -%}Email: <a href="mailto:{{ section.settings.email }}">{{ section.settings.email }}</a>{%- endif -%}
+      </p>
+    </div>
+
+    <div class="tat-form">
+      {%- form 'contact', id: 'tat-demo-form' -%}
+        {%- if form.posted_successfully? -%}
+          <p class="tat-alert tat-alert--ok" role="status" tabindex="-1" autofocus>{{ section.settings.success | escape }}</p>
+        {%- elsif form.errors -%}
+          <div class="tat-alert tat-alert--err" role="alert">{{ form.errors | default_errors }}</div>
+        {%- endif -%}
+        <input type="hidden" name="contact[Form]" value="{{ section.settings.form_name | escape }}">
+        <div class="tat-form__row">
+          <div class="tat-field"><label for="tdf-name">Full name *</label><input id="tdf-name" name="contact[name]" required autocomplete="name"></div>
+          <div class="tat-field"><label for="tdf-company">Company *</label><input id="tdf-company" name="contact[Company]" required autocomplete="organization"></div>
+        </div>
+        <div class="tat-form__row">
+          <div class="tat-field"><label for="tdf-email">Work email *</label><input id="tdf-email" type="email" name="contact[email]" required autocomplete="email" spellcheck="false" autocapitalize="off"></div>
+          <div class="tat-field"><label for="tdf-phone">Phone</label><input id="tdf-phone" type="tel" name="contact[phone]" autocomplete="tel"></div>
+        </div>
+        <div class="tat-form__row">
+          <div class="tat-field">
+            <label for="tdf-industry">Industry</label>
+            <select id="tdf-industry" name="contact[Industry]">
+              <option value="">Select…</option>
+              <option>Restaurants &amp; food service</option>
+              <option>Healthcare &amp; pharmacy</option>
+              <option>Labs &amp; life sciences</option>
+              <option>Cold chain &amp; logistics</option>
+              <option>Education &amp; campus dining</option>
+              <option>Other</option>
+            </select>
+          </div>
+          <div class="tat-field">
+            <label for="tdf-interest">Interested in</label>
+            <select id="tdf-interest" name="contact[Interested in]">
+              <option>Dishpuck D700</option>
+              <option>Plumsense software</option>
+              <option>Calibration services</option>
+              <option>Cloud support</option>
+              <option>Not sure yet</option>
+            </select>
+          </div>
+        </div>
+        <div class="tat-field"><label for="tdf-msg">How can we help?</label><textarea id="tdf-msg" name="contact[body]" rows="4"></textarea></div>
+        <button type="submit" class="tat-btn tat-btn--primary">{{ section.settings.button | escape }}</button>
+        <p class="tat-form__note">By submitting, you agree to our <a href="{{ section.settings.privacy_link | default: '/policies/privacy-policy' }}">privacy policy</a>.</p>
+      {%- endform -%}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "TAT demo form",
+  "settings": [
+    { "type": "text", "id": "form_name", "label": "Form name (shown in email)", "default": "Book a Demo" },
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "Book a demo" },
+    { "type": "text", "id": "heading", "label": "Heading", "default": "See Dishpuck and Plumsense in action" },
+    { "type": "textarea", "id": "text", "label": "Text", "default": "Tell us about your operation and we'll set up a walkthrough tailored to your kitchens, labs or cold chain." },
+    { "type": "textarea", "id": "bullets", "label": "Checklist", "default": "Live demo of wireless temperature monitoring\nHow peak-temperature logs support HACCP records\nPricing for your number of sites and devices" },
+    { "type": "text", "id": "phone", "label": "Phone", "default": "+1-857-770-1555" },
+    { "type": "text", "id": "email", "label": "Email", "default": "sales@trivedi.io" },
+    { "type": "text", "id": "button", "label": "Button label", "default": "Book my demo" },
+    { "type": "text", "id": "success", "label": "Success message", "default": "Thanks! Our team will be in touch shortly to schedule your demo." },
+    { "type": "url", "id": "privacy_link", "label": "Privacy link" }
+  ],
+  "presets": [ { "name": "TAT demo form" } ]
+}
+{% endschema %}

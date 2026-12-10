@@ -1,0 +1,85 @@
+{
+  "sections": {
+    "hero": {
+      "type": "tat-page-hero",
+      "settings": {
+        "eyebrow": "Support",
+        "heading": "How can we help?",
+        "text": "Reach our team by email, phone or chat, raise a support ticket or track your order."
+      }
+    },
+    "cards": {
+      "type": "tat-cards",
+      "blocks": {
+        "card-1": {
+          "type": "card",
+          "settings": {
+            "icon": "mail",
+            "title": "Email",
+            "text": "sales@trivedi.io",
+            "link": "mailto:sales@trivedi.io",
+            "link_label": "Send an email"
+          }
+        },
+        "card-2": {
+          "type": "card",
+          "settings": {
+            "icon": "phone",
+            "title": "Phone",
+            "text": "+1-857-770-1555",
+            "link": "tel:+18577701555",
+            "link_label": "Call us"
+          }
+        },
+        "card-3": {
+          "type": "card",
+          "settings": {
+            "icon": "chat",
+            "title": "Chat",
+            "text": "Use the chat button at the bottom-right of any page to reach our team.",
+            "link_label": ""
+          }
+        },
+        "card-4": {
+          "type": "card",
+          "settings": {
+            "icon": "ticket",
+            "title": "Raise a ticket",
+            "text": "Report a problem with a device, app or order.",
+            "link": "/pages/raise-ticket",
+            "link_label": "Open a ticket"
+          }
+        },
+        "card-5": {
+          "type": "card",
+          "settings": {
+            "icon": "box",
+            "title": "Track order",
+            "text": "Check your order status and delivery progress.",
+            "link": "/pages/track-order",
+            "link_label": "Track my order"
+          }
+        }
+      },
+      "block_order": [
+        "card-1",
+        "card-2",
+        "card-3",
+        "card-4",
+        "card-5"
+      ],
+      "settings": {
+        "columns": 3
+      }
+    },
+    "content": {
+      "type": "tat-page-content",
+      "settings": {}
+    }
+  },
+  "order": [
+    "hero",
+    "cards",
+    "content"
+  ]
+}

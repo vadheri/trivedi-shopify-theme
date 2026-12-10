@@ -1,0 +1,70 @@
+{
+  "sections": {
+    "hero": {
+      "type": "tat-page-hero",
+      "settings": {
+        "eyebrow": "Compatibility",
+        "heading": "Works with the software you rely on",
+        "text": "Trivedi devices connect to the platforms and networks below, including our own Plumsense monitoring software."
+      }
+    },
+    "cards": {
+      "type": "tat-cards",
+      "blocks": {
+        "card-1": {
+          "type": "card",
+          "settings": {
+            "icon": "cloud",
+            "title": "Plumsense",
+            "text": "Real-time temperature and environmental monitoring with a central dashboard, automated alerts and audit-ready reporting.",
+            "link": "https://plumsense.com",
+            "link_label": "Visit Plumsense"
+          }
+        },
+        "card-2": {
+          "type": "card",
+          "settings": {
+            "icon": "wifi",
+            "title": "Mobile apps (iOS & Android)",
+            "text": "Dishpuck sends readings directly to your phone over a secure wireless link.",
+            "link_label": ""
+          }
+        },
+        "card-3": {
+          "type": "card",
+          "settings": {
+            "icon": "link",
+            "title": "LoRaWAN networks",
+            "text": "LoRa models support LoRaWAN v1.0.3 Class A on US915, EU868, AU915 and AS923 bands.",
+            "link_label": ""
+          }
+        }
+      },
+      "block_order": [
+        "card-1",
+        "card-2",
+        "card-3"
+      ],
+      "settings": {
+        "heading": "Compatible software and networks",
+        "columns": 3
+      }
+    },
+    "content": {
+      "type": "tat-page-content",
+      "settings": {}
+    },
+    "cta": {
+      "type": "tat-cta-band",
+      "settings": {
+        "pad_top": 0
+      }
+    }
+  },
+  "order": [
+    "hero",
+    "cards",
+    "content",
+    "cta"
+  ]
+}

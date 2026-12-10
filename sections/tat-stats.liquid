@@ -1,0 +1,37 @@
+<section class="tat-section{% if section.settings.dark %} tat-dark{% endif %}" style="{% if section.settings.dark %}background: var(--tat-navy);{% endif %}">
+  <div class="tat-container">
+    {%- if section.settings.heading != blank -%}
+      <div class="tat-center" style="margin-bottom: 4.8rem;">
+        {%- if section.settings.eyebrow != blank -%}<span class="tat-eyebrow">{{ section.settings.eyebrow | escape }}</span>{%- endif -%}
+        <h2 class="tat-h2"{% if section.settings.dark %} style="color:#fff"{% endif %}>{{ section.settings.heading | escape }}</h2>
+      </div>
+    {%- endif -%}
+    <div class="tat-stats__grid" style="--cols: {{ section.blocks.size | at_most: 4 | at_least: 1 }}">
+      {%- for block in section.blocks -%}
+        <div class="tat-stat" {{ block.shopify_attributes }}>
+          <div class="tat-stat__value">{{ block.settings.value | escape }}</div>
+          <div class="tat-stat__label">{{ block.settings.label | escape }}</div>
+        </div>
+      {%- endfor -%}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "TAT stats",
+  "max_blocks": 8,
+  "settings": [
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow" },
+    { "type": "text", "id": "heading", "label": "Heading" },
+    { "type": "checkbox", "id": "dark", "label": "Dark background", "default": false }
+  ],
+  "blocks": [
+    { "type": "stat", "name": "Stat", "settings": [
+      { "type": "text", "id": "value", "label": "Value", "default": "32+" },
+      { "type": "text", "id": "label", "label": "Label", "default": "Years of engineering experience" }
+    ] }
+  ],
+  "presets": [ { "name": "TAT stats" } ]
+}
+{% endschema %}

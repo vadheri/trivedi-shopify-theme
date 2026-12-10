@@ -1,75 +1,288 @@
 {
   "sections": {
-    "image_banner": {
-      "type": "image-banner",
+    "hero": {
+      "type": "tat-hero",
       "blocks": {
-        "heading": {
-          "type": "heading",
+        "item-1": {
+          "type": "item",
           "settings": {
-            "heading": "Browse our latest products",
-            "heading_size": "h0"
+            "title": "Wireless to your phone",
+            "text": "BLE 5.x with optional LoRa, readings sent to iOS and Android.",
+            "link": "/products/dishpuck-d700"
           }
         },
-        "button": {
-          "type": "buttons",
+        "item-2": {
+          "type": "item",
           "settings": {
-            "button_label_1": "Shop all",
-            "button_link_1": "shopify://collections/all",
-            "button_style_secondary_1": true,
-            "button_label_2": "",
-            "button_link_2": "",
-            "button_style_secondary_2": false
+            "title": "Peak temperature lock",
+            "text": "Captures the highest surface temperature of every cycle.",
+            "link": "/products/dishpuck-d700#specifications"
+          }
+        },
+        "item-3": {
+          "type": "item",
+          "settings": {
+            "title": "Built-in data logger",
+            "text": "Automatic digital records that keep you inspection-ready.",
+            "link": "/pages/software"
+          }
+        },
+        "item-4": {
+          "type": "item",
+          "settings": {
+            "title": "Plumsense compatible",
+            "text": "Bring readings into one monitoring and alerting platform.",
+            "link": "/pages/compatibility"
           }
         }
       },
       "block_order": [
-        "heading",
-        "button"
+        "item-1",
+        "item-2",
+        "item-3",
+        "item-4"
+      ],
+      "settings": {}
+    },
+    "logos": {
+      "type": "tat-logo-strip",
+      "blocks": {
+        "logo-1": {
+          "type": "logo",
+          "settings": {
+            "name": "Client logo"
+          }
+        },
+        "logo-2": {
+          "type": "logo",
+          "settings": {
+            "name": "Client logo"
+          }
+        },
+        "logo-3": {
+          "type": "logo",
+          "settings": {
+            "name": "Client logo"
+          }
+        },
+        "logo-4": {
+          "type": "logo",
+          "settings": {
+            "name": "Client logo"
+          }
+        },
+        "logo-5": {
+          "type": "logo",
+          "settings": {
+            "name": "Client logo"
+          }
+        }
+      },
+      "block_order": [
+        "logo-1",
+        "logo-2",
+        "logo-3",
+        "logo-4",
+        "logo-5"
       ],
       "settings": {
-        "image_overlay_opacity": 40,
-        "image_height": "large",
-        "desktop_content_position": "bottom-center",
-        "show_text_box": false,
-        "image_behavior": "none",
-        "desktop_content_alignment": "center",
-        "color_scheme": "scheme-3",
-        "mobile_content_alignment": "center",
-        "stack_images_on_mobile": false,
-        "show_text_below": false
+        "title": "Trusted by teams in food service, healthcare and logistics"
       }
     },
-    "featured_collection": {
-      "type": "featured-collection",
+    "features": {
+      "type": "tat-feature-rows",
+      "blocks": {
+        "row-1": {
+          "type": "row",
+          "settings": {
+            "use_product_asset": true,
+            "contain": true,
+            "eyebrow": "Dishpuck D700",
+            "title": "It rides through the wash and rinse.",
+            "text": "<p>Place Dishpuck in a rack and run the cycle. It captures the highest surface temperature reached and sends the reading to your phone over a secure wireless link.</p>",
+            "bullets": "Peak temperature recorded every dishwasher cycle\nReadings sent directly to iOS and Android devices\nAvailable in BLE and LoRa models\nUp to 2 years of battery life",
+            "btn_label": "Explore Dishpuck D700",
+            "btn_link": "/products/dishpuck-d700"
+          }
+        },
+        "row-2": {
+          "type": "row",
+          "settings": {
+            "eyebrow": "Plumsense software",
+            "title": "From one reading to full compliance visibility.",
+            "text": "<p>Plumsense is our real-time temperature and environmental monitoring platform for hospitals, pharmacies, labs, food service and cold chain operations.</p>",
+            "bullets": "Central dashboard across every site and sensor\nAutomated alerts when conditions leave set limits\nAudit-ready records and reporting for inspections",
+            "btn_label": "See compatibility",
+            "btn_link": "/pages/compatibility"
+          }
+        },
+        "row-3": {
+          "type": "row",
+          "settings": {
+            "eyebrow": "Services",
+            "title": "Engineering support from device to cloud.",
+            "text": "<p>Our team backs every deployment with calibration, cloud support and software services, drawing on more than three decades of IoT, firmware and cloud experience.</p>",
+            "bullets": "Calibration services\nCloud support\nPlumsense software services",
+            "btn_label": "Explore services",
+            "btn_link": "/pages/software"
+          }
+        }
+      },
+      "block_order": [
+        "row-1",
+        "row-2",
+        "row-3"
+      ],
       "settings": {
-        "title": "Featured products",
-        "heading_size": "h2",
-        "description": "",
-        "show_description": false,
-        "description_style": "body",
-        "collection": "all",
-        "products_to_show": 8,
-        "columns_desktop": 4,
+        "eyebrow": "How it works",
+        "heading": "It starts with a single dishwasher cycle.",
+        "text": "Automated monitoring and digital record-keeping reduce manual effort, minimize recording errors and help commercial kitchens maintain HACCP compliance."
+      }
+    },
+    "stats": {
+      "type": "tat-stats",
+      "blocks": {
+        "stat-1": {
+          "type": "stat",
+          "settings": {
+            "value": "32+",
+            "label": "Years building engineered solutions"
+          }
+        },
+        "stat-2": {
+          "type": "stat",
+          "settings": {
+            "value": "\u00b10.5\u00b0C",
+            "label": "Temperature accuracy, NIST-traceable calibration"
+          }
+        },
+        "stat-3": {
+          "type": "stat",
+          "settings": {
+            "value": "2+ yrs",
+            "label": "Battery life on a single CR17450 cell"
+          }
+        },
+        "stat-4": {
+          "type": "stat",
+          "settings": {
+            "value": "IP67",
+            "label": "Sealed to ride through wash and rinse cycles"
+          }
+        }
+      },
+      "block_order": [
+        "stat-1",
+        "stat-2",
+        "stat-3",
+        "stat-4"
+      ],
+      "settings": {
+        "dark": true,
+        "eyebrow": "Why Trivedi",
+        "heading": "Engineered for accuracy. Built to last."
+      }
+    },
+    "products": {
+      "type": "tat-product-cards",
+      "settings": {
+        "eyebrow": "Shop",
+        "heading": "Hardware built for compliance",
+        "text": "Start with Dishpuck D700. More sensors and bundles are on the way.",
+        "limit": 3,
+        "show_price": true
+      }
+    },
+    "usecases": {
+      "type": "tat-cards",
+      "blocks": {
+        "card-1": {
+          "type": "card",
+          "settings": {
+            "icon": "food",
+            "title": "Food Safety",
+            "text": "Verify dishwasher sanitizing temperatures and keep HACCP records without clipboards.",
+            "link": "/products/dishpuck-d700",
+            "link_label": "Learn more"
+          }
+        },
+        "card-2": {
+          "type": "card",
+          "settings": {
+            "icon": "health",
+            "title": "Healthcare Supply",
+            "text": "Monitor vaccines, medicines and lab storage with automated alerts and audit-ready logs.",
+            "link": "/pages/software",
+            "link_label": "Learn more"
+          }
+        },
+        "card-3": {
+          "type": "card",
+          "settings": {
+            "icon": "thermometer",
+            "title": "Cold Chain Supply",
+            "text": "Keep temperature-sensitive goods in range from storage to delivery.",
+            "link": "/pages/software",
+            "link_label": "Learn more"
+          }
+        },
+        "card-4": {
+          "type": "card",
+          "settings": {
+            "icon": "truck",
+            "title": "Asset Tracking",
+            "text": "Wireless sensors and gateways that connect your assets to the cloud.",
+            "link": "/pages/contact",
+            "link_label": "Talk to us"
+          }
+        }
+      },
+      "block_order": [
+        "card-1",
+        "card-2",
+        "card-3",
+        "card-4"
+      ],
+      "settings": {
+        "eyebrow": "Solutions",
+        "heading": "Monitoring for every temperature-critical operation",
+        "columns": 4,
+        "alt_bg": true
+      }
+    },
+    "blog": {
+      "type": "featured-blog",
+      "settings": {
+        "heading": "Latest insights",
+        "blog": "blog",
+        "post_limit": 3,
+        "columns_desktop": 3,
         "color_scheme": "scheme-1",
-        "full_width": false,
+        "show_image": true,
+        "show_date": true,
+        "show_author": false,
         "show_view_all": true,
-        "view_all_style": "solid",
-        "enable_desktop_slider": false,
-        "swipe_on_mobile": false,
-        "image_ratio": "adapt",
-        "image_shape": "default",
-        "show_secondary_image": true,
-        "show_vendor": false,
-        "show_rating": false,
-        "quick_add": "none",
-        "columns_mobile": "2",
-        "padding_top": 44,
-        "padding_bottom": 36
+        "padding_top": 64,
+        "padding_bottom": 32,
+        "heading_size": "h1",
+        "full_width": false
+      }
+    },
+    "cta": {
+      "type": "tat-cta-band",
+      "settings": {
+        "pad_top": 32
       }
     }
   },
   "order": [
-    "image_banner",
-    "featured_collection"
+    "hero",
+    "logos",
+    "features",
+    "stats",
+    "products",
+    "usecases",
+    "blog",
+    "cta"
   ]
 }

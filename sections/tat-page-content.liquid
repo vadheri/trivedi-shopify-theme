@@ -1,0 +1,17 @@
+{%- if page.content != blank -%}
+<section class="tat-section">
+  <div class="tat-container" style="max-width: {{ section.settings.width }}rem;">
+    <div class="rte tat-rte">{{ page.content }}</div>
+  </div>
+</section>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "TAT page content",
+  "settings": [
+    { "type": "range", "id": "width", "label": "Max width", "min": 60, "max": 128, "step": 4, "default": 88, "unit": "rem" }
+  ],
+  "presets": [ { "name": "TAT page content" } ]
+}
+{% endschema %}

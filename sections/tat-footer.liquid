@@ -1,0 +1,104 @@
+{%- comment -%}
+  TAT footer: newsletter (native Shopify customer form) + brand block + up to 4 menu columns + legal row.
+{%- endcomment -%}
+<footer class="tat-footer">
+  <div class="tat-container">
+    {%- if section.settings.show_newsletter -%}
+      <div class="tat-footer__news">
+        <div>
+          <h2>{{ section.settings.news_heading | escape }}</h2>
+          <p>{{ section.settings.news_text | escape }}</p>
+        </div>
+        {%- form 'customer', id: 'tat-footer-newsletter' -%}
+          <input type="hidden" name="contact[tags]" value="newsletter">
+          <label for="tat-news-email" class="visually-hidden-tat">Email</label>
+          <input id="tat-news-email" type="email" name="contact[email]" required autocomplete="email" placeholder="Your work email">
+          <button type="submit" class="tat-btn tat-btn--primary">Subscribe</button>
+          {%- if form.posted_successfully? -%}
+            <p class="tat-alert tat-alert--ok" role="status">Thanks for subscribing.</p>
+          {%- elsif form.errors -%}
+            <p class="tat-alert tat-alert--err" role="alert">{{ form.errors.translated_fields.email | capitalize }} {{ form.errors.messages.email }}</p>
+          {%- endif -%}
+        {%- endform -%}
+      </div>
+    {%- endif -%}
+
+    <div class="tat-footer__main">
+      <div class="tat-footer__brand">
+        {%- if section.settings.logo != blank -%}
+          {{ section.settings.logo | image_url: width: 440 | image_tag: alt: shop.name, loading: 'lazy' }}
+        {%- else -%}
+          <img src="{{ 'tat-logo-white.png' | asset_url }}" alt="{{ shop.name | escape }}" width="220" height="50" loading="lazy">
+        {%- endif -%}
+        {%- if section.settings.tagline != blank -%}{{ section.settings.tagline }}{%- endif -%}
+        {%- if section.settings.address != blank -%}<p>{{ section.settings.address | newline_to_br }}</p>{%- endif -%}
+        <p>
+          {%- if section.settings.phone != blank -%}<a href="tel:{{ section.settings.phone | remove: ' ' | remove: '-' }}">{{ section.settings.phone }}</a><br>{%- endif -%}
+          {%- if section.settings.email != blank -%}<a href="mailto:{{ section.settings.email }}">{{ section.settings.email }}</a>{%- endif -%}
+        </p>
+        <div class="tat-footer__social">
+          {%- if settings.social_linkedin_link != blank -%}
+            <a href="{{ settings.social_linkedin_link }}" aria-label="LinkedIn" rel="noopener" target="_blank"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9h4v12H3zM9 9h3.8v1.7h.1c.5-1 1.8-2 3.8-2 4 0 4.8 2.6 4.8 6V21h-4v-5.5c0-1.3 0-3-1.8-3s-2.1 1.4-2.1 2.9V21H9z"/></svg></a>
+          {%- endif -%}
+          {%- if settings.social_youtube_link != blank -%}
+            <a href="{{ settings.social_youtube_link }}" aria-label="YouTube" rel="noopener" target="_blank"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M23 7.2a3 3 0 0 0-2.1-2.1C19 4.6 12 4.6 12 4.6s-7 0-8.9.5A3 3 0 0 0 1 7.2 31 31 0 0 0 .5 12 31 31 0 0 0 1 16.8a3 3 0 0 0 2.1 2.1c1.9.5 8.9.5 8.9.5s7 0 8.9-.5a3 3 0 0 0 2.1-2.1c.4-1.6.5-3.2.5-4.8s-.1-3.2-.5-4.8zM9.7 15.1V8.9l5.8 3.1z"/></svg></a>
+          {%- endif -%}
+          {%- if settings.social_twitter_link != blank -%}
+            <a href="{{ settings.social_twitter_link }}" aria-label="X" rel="noopener" target="_blank"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18.2 2.3h3.4l-7.4 8.4 8.7 11.5h-6.8l-5.3-7-6.1 7H1.3l7.9-9L.9 2.3h7l4.8 6.4zm-1.2 17.9h1.9L7.1 4.2H5.1z"/></svg></a>
+          {%- endif -%}
+        </div>
+      </div>
+
+      {%- for block in section.blocks -%}
+        {%- assign col_menu = linklists[block.settings.menu] -%}
+        <div {{ block.shopify_attributes }}>
+          <h3>{{ block.settings.heading | default: col_menu.title | escape }}</h3>
+          <ul>
+            {%- for link in col_menu.links -%}
+              <li><a href="{{ link.url }}">{{ link.title | escape }}</a></li>
+            {%- endfor -%}
+          </ul>
+        </div>
+      {%- endfor -%}
+    </div>
+
+    <div class="tat-footer__legal">
+      <span>&copy; 2012&ndash;{{ 'now' | date: '%Y' }} {{ section.settings.copyright | default: shop.name | escape }}. All rights reserved.</span>
+      {%- assign legal = linklists[section.settings.legal_menu] -%}
+      <ul>
+        {%- for link in legal.links -%}
+          <li><a href="{{ link.url }}">{{ link.title | escape }}</a></li>
+        {%- endfor -%}
+      </ul>
+    </div>
+  </div>
+</footer>
+
+{% schema %}
+{
+  "name": "TAT footer",
+  "max_blocks": 4,
+  "settings": [
+    { "type": "checkbox", "id": "show_newsletter", "label": "Show newsletter", "default": true },
+    { "type": "text", "id": "news_heading", "label": "Newsletter heading", "default": "Subscribe to our newsletter" },
+    { "type": "text", "id": "news_text", "label": "Newsletter text", "default": "Product updates, food-safety insights and IoT news from Trivedi." },
+    { "type": "image_picker", "id": "logo", "label": "Footer logo (light)" },
+    { "type": "richtext", "id": "tagline", "label": "Tagline", "default": "<p>Building intelligent IoT, cloud and software solutions for today's connected businesses.</p>" },
+    { "type": "textarea", "id": "address", "label": "Address", "default": "Trivedi Advanced Technologies LLC\n107 Otis St, Northboro, MA 01532" },
+    { "type": "text", "id": "phone", "label": "Phone", "default": "+1-857-770-1555" },
+    { "type": "text", "id": "email", "label": "Email", "default": "sales@trivedi.io" },
+    { "type": "link_list", "id": "legal_menu", "label": "Legal menu" },
+    { "type": "text", "id": "copyright", "label": "Copyright name", "default": "Trivedi Advanced Technologies" }
+  ],
+  "blocks": [
+    {
+      "type": "menu",
+      "name": "Menu column",
+      "settings": [
+        { "type": "text", "id": "heading", "label": "Heading" },
+        { "type": "link_list", "id": "menu", "label": "Menu" }
+      ]
+    }
+  ]
+}
+{% endschema %}

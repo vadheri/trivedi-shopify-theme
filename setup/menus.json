@@ -1,0 +1,56 @@
+{
+  "_note": "Navigation built from the Trivedi.io Shopify Development sitemap. Create with the menuCreate GraphQL mutation (or Admin > Content > Menus). Shopify URL rules: pages live at /pages/<handle>, products at /products/<handle>, blogs at /blogs/<handle>, policies at /policies/<handle>.",
+  "main-menu": { "title": "Main menu", "items": [
+    { "title": "Shop", "url": "/collections/all", "items": [
+      { "title": "All Products", "url": "/collections/all" },
+      { "title": "Dishpuck D700", "url": "/products/dishpuck-d700" }
+    ] },
+    { "title": "Services", "url": "#", "items": [
+      { "title": "Software", "url": "/pages/software" },
+      { "title": "Calibration Services", "url": "/pages/calibration-services" },
+      { "title": "Cloud Support", "url": "/pages/cloud-support" }
+    ] },
+    { "title": "Compatibility", "url": "/pages/compatibility" },
+    { "title": "Resources", "url": "#", "items": [
+      { "title": "Blog", "url": "/blogs/blog" },
+      { "title": "Case Studies", "url": "/blogs/case-studies" },
+      { "title": "News", "url": "/blogs/news" }
+    ] },
+    { "title": "About Us", "url": "/pages/about-us" },
+    { "title": "Contact", "url": "/pages/contact" }
+  ] },
+  "utility-menu": { "title": "Utility menu", "items": [
+    { "title": "Support", "url": "/pages/support" },
+    { "title": "Raise a Ticket", "url": "/pages/raise-ticket" },
+    { "title": "Track Order", "url": "/pages/track-order" }
+  ] },
+  "footer-shop": { "title": "Footer – Shop", "items": [
+    { "title": "All Products", "url": "/collections/all" },
+    { "title": "Dishpuck D700", "url": "/products/dishpuck-d700" },
+    { "title": "Compatibility", "url": "/pages/compatibility" },
+    { "title": "Book a Demo", "url": "/pages/book-demo" }
+  ] },
+  "footer-services": { "title": "Footer – Services", "items": [
+    { "title": "Software", "url": "/pages/software" },
+    { "title": "Calibration Services", "url": "/pages/calibration-services" },
+    { "title": "Cloud Support", "url": "/pages/cloud-support" }
+  ] },
+  "footer-resources": { "title": "Footer – Resources", "items": [
+    { "title": "Blog", "url": "/blogs/blog" },
+    { "title": "Case Studies", "url": "/blogs/case-studies" },
+    { "title": "News", "url": "/blogs/news" },
+    { "title": "About Us", "url": "/pages/about-us" }
+  ] },
+  "footer-support": { "title": "Footer – Support", "items": [
+    { "title": "Support", "url": "/pages/support" },
+    { "title": "Raise a Ticket", "url": "/pages/raise-ticket" },
+    { "title": "Track Order", "url": "/pages/track-order" },
+    { "title": "Contact", "url": "/pages/contact" }
+  ] },
+  "footer-legal": { "title": "Footer – Legal", "items": [
+    { "title": "Privacy Policy", "url": "/policies/privacy-policy" },
+    { "title": "Terms and Conditions", "url": "/policies/terms-of-service" },
+    { "title": "Cookie Policy", "url": "/pages/cookie-policy" },
+    { "title": "Return and Refund Policy", "url": "/policies/refund-policy" }
+  ] }
+}

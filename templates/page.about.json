@@ -1,0 +1,52 @@
+{
+  "sections": {
+    "hero": {
+      "type": "tat-page-hero",
+      "settings": {
+        "eyebrow": "About us",
+        "heading": "Intelligent solutions for today's digital world",
+        "text": "We build IoT, cloud and software solutions that help companies turn technology into reliable, scalable digital systems."
+      }
+    },
+    "content": {
+      "type": "tat-page-content",
+      "settings": {}
+    },
+    "stats": {
+      "type": "tat-stats",
+      "blocks": {
+        "stat-1": {
+          "type": "stat",
+          "settings": {
+            "value": "32+",
+            "label": "Years building engineered solutions"
+          }
+        },
+        "stat-3": {
+          "type": "stat",
+          "settings": {
+            "value": "Northboro, MA",
+            "label": "Headquarters"
+          }
+        }
+      },
+      "block_order": [
+        "stat-1",
+        "stat-3"
+      ],
+      "settings": {}
+    },
+    "cta": {
+      "type": "tat-cta-band",
+      "settings": {
+        "pad_top": 0
+      }
+    }
+  },
+  "order": [
+    "hero",
+    "content",
+    "stats",
+    "cta"
+  ]
+}
