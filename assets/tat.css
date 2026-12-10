@@ -245,7 +245,7 @@
 
 /* Hero with readings panel */
 .tat-hdash { background: linear-gradient(180deg, #f5f9fc 0%, #fff 100%); }
-.tat-hdash__grid { display: grid; grid-template-columns: 1fr 1.05fr; gap: 5.6rem; align-items: center; padding: 8rem 0 7rem; }
+.tat-hdash__grid { display: grid; grid-template-columns: 1fr 1.05fr; gap: 5.6rem; align-items: center; padding-top: 8rem; padding-bottom: 7rem; }
 .tat-hdash .tat-h1 { color: var(--tat-text); }
 .tat-chips { list-style: none; margin: 3.2rem 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 1rem; }
 .tat-chips li { font-size: 1.35rem; font-weight: 500; padding: .8rem 1.4rem; border-radius: 999px; background: #fff; border: 1px solid var(--tat-border); color: var(--tat-text); }
@@ -268,7 +268,7 @@
 .tat-panel__foot div { padding: 1.4rem 1.6rem; border-radius: 12px; background: rgba(54,194,240,.12); font-size: 1.25rem; color: rgba(255,255,255,.75); }
 .tat-panel__foot strong { display: block; color: #fff; font-size: 1.5rem; margin-bottom: .2rem; }
 .tat-panel__note { margin: 1.4rem 0 0; font-size: 1.15rem; color: rgba(255,255,255,.5); }
-@media (max-width: 989px) { .tat-hdash__grid { grid-template-columns: 1fr; padding: 5.6rem 0; gap: 4rem; } }
+@media (max-width: 989px) { .tat-hdash__grid { grid-template-columns: 1fr; padding-top: 5.6rem; padding-bottom: 5.6rem; gap: 4rem; } }
 @media (max-width: 599px) { .tat-panel__grid { grid-template-columns: 1fr 1fr; } .tat-panel__foot { grid-template-columns: 1fr; } }
 
 /* Shop the range */
