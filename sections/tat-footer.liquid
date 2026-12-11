@@ -70,6 +70,13 @@
           <li><a href="{{ link.url }}">{{ link.title | escape }}</a></li>
         {%- endfor -%}
       </ul>
+      {%- if section.settings.show_payment_icons and shop.enabled_payment_types.size > 0 -%}
+        <ul class="tat-footer__pay" aria-label="Payment methods">
+          {%- for type in shop.enabled_payment_types -%}
+            <li>{{ type | payment_type_svg_tag: class: 'tat-pay-icon' }}</li>
+          {%- endfor -%}
+        </ul>
+      {%- endif -%}
     </div>
   </div>
 </footer>
@@ -88,6 +95,7 @@
     { "type": "text", "id": "phone", "label": "Phone", "default": "+1-857-770-1555" },
     { "type": "text", "id": "email", "label": "Email", "default": "sales@trivedi.io" },
     { "type": "link_list", "id": "legal_menu", "label": "Legal menu" },
+    { "type": "checkbox", "id": "show_payment_icons", "label": "Show payment icons", "info": "Shows the payment methods enabled in Settings > Payments.", "default": false },
     { "type": "text", "id": "copyright", "label": "Copyright name", "default": "Trivedi Advanced Technologies" }
   ],
   "blocks": [

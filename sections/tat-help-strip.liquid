@@ -1,0 +1,46 @@
+{%- comment -%} TAT "Need a hand?" strip: heading + support links + phone, on one line. {%- endcomment -%}
+<section class="tat-section tat-section--tight">
+  <div class="tat-container">
+    <div class="tat-help">
+      <h2 class="tat-help__title">{{ section.settings.heading | escape }}</h2>
+      <ul class="tat-help__links">
+        {%- for block in section.blocks -%}
+          <li {{ block.shopify_attributes }}>
+            <a href="{{ block.settings.link | default: '#' }}">
+              {%- if block.settings.icon != 'none' -%}<span class="tat-help__icon">{% render 'tat-icon', name: block.settings.icon %}</span>{%- endif -%}
+              {{ block.settings.label | escape }}
+            </a>
+          </li>
+        {%- endfor -%}
+        {%- if section.settings.phone != blank -%}
+          <li><a href="tel:{{ section.settings.phone | remove: ' ' | remove: '-' }}"><span class="tat-help__icon">{% render 'tat-icon', name: 'phone' %}</span>{{ section.settings.phone | escape }}</a></li>
+        {%- endif -%}
+      </ul>
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "TAT help strip",
+  "max_blocks": 4,
+  "settings": [
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Need a hand?" },
+    { "type": "text", "id": "phone", "label": "Phone", "default": "+1 857 770 1555" }
+  ],
+  "blocks": [
+    { "type": "link", "name": "Link", "settings": [
+      { "type": "text", "id": "label", "label": "Label", "default": "Raise a ticket" },
+      { "type": "url", "id": "link", "label": "Link" },
+      { "type": "select", "id": "icon", "label": "Icon", "default": "ticket", "options": [
+        { "value": "none", "label": "None" },
+        { "value": "ticket", "label": "Ticket" },
+        { "value": "box", "label": "Box" },
+        { "value": "chat", "label": "Chat" },
+        { "value": "mail", "label": "Email" }
+      ] }
+    ] }
+  ],
+  "presets": [ { "name": "TAT help strip" } ]
+}
+{% endschema %}

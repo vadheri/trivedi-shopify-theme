@@ -3,29 +3,55 @@
     "hero": {
       "type": "tat-hero-dashboard",
       "blocks": {
-        "r1": { "type": "reading", "settings": { "name": "Walk-in cooler", "meta": "Wireless sensor · 10s ago", "value": "37.4 °F", "state": "ok" } },
-        "r2": { "type": "reading", "settings": { "name": "Vaccine fridge A", "meta": "Wireless probe · 12s ago", "value": "40.6 °F", "state": "ok" } },
-        "r3": { "type": "reading", "settings": { "name": "Pharmacy fridge B", "meta": "Above 46.0 °F · SMS sent", "value": "47.5 °F", "state": "alert" } },
-        "r4": { "type": "reading", "settings": { "name": "Freezer 1", "meta": "Bundle sensor · 8s ago", "value": "-3.2 °F", "state": "ok" } },
-        "r5": { "type": "reading", "settings": { "name": "Dish machine", "meta": "DishPuck · final rinse", "value": "182 °F · pass", "state": "pass" } },
-        "r6": { "type": "reading", "settings": { "name": "Dry store", "meta": "Bundle sensor · 20s ago", "value": "48 % RH", "state": "ok" } }
+        "r1": {
+          "type": "reading",
+          "settings": {
+            "name": "Walk-in cooler",
+            "meta": "",
+            "value": "37.4 °F",
+            "state": "ok"
+          }
+        },
+        "r2": {
+          "type": "reading",
+          "settings": {
+            "name": "Dish machine · final rinse",
+            "meta": "",
+            "value": "182 °F",
+            "state": "pass"
+          }
+        },
+        "r3": {
+          "type": "reading",
+          "settings": {
+            "name": "Pharmacy fridge B · SMS sent",
+            "meta": "",
+            "value": "47.5 °F",
+            "state": "alert"
+          }
+        }
       },
-      "block_order": ["r1", "r2", "r3", "r4", "r5", "r6"],
+      "block_order": [
+        "r1",
+        "r2",
+        "r3"
+      ],
       "settings": {
         "eyebrow": "Wireless temperature sensors and data loggers",
         "heading": "Wireless temperature monitoring systems with 24/7 logs and instant alerts",
-        "text": "Stop filling in temperature sheets by hand. Trivedi Advanced Technologies brings wireless sensors and data loggers to record your fridges, freezers, cold rooms and dish machines for you, so the log is always audit ready.",
+        "text": "No more paper temperature sheets. Fridges, freezers and dish machines log themselves.",
         "btn1_label": "Shop DishPuck",
         "btn1_link": "/products/dishpuck-d700",
         "btn2_label": "Check compatibility",
         "btn2_link": "/pages/compatibility",
-        "chips": "Email and SMS alerts\nSensor calibration services\nOpen API and data connectors",
+        "chips": "Email and SMS alerts\nAudit-ready logs\n180°F Food Code checks\nSensor calibration\nOpen API",
         "panel_title": "Site overview",
         "tag1_title": "PlumSense",
         "tag1_text": "Alerts · reports · device management",
         "tag2_title": "Your platform",
         "tag2_text": "REST API · data connectors",
-        "note": "Sample readings for illustration."
+        "note": "Sample readings for illustration.",
+        "layout": "visual"
       }
     },
     "shop": {
@@ -38,11 +64,11 @@
             "link": "/products/dishpuck-d700",
             "use_dishpuck_asset": true,
             "badge": "New",
-            "kicker": "PlumSense-ready · Wireless dish machine",
+            "kicker": "",
             "title": "DishPuck",
-            "text": "A wireless dish machine thermometer that checks every wash and final rinse against the 180 °F Food Code minimum and saves the result, so your dishwasher temperature log builds itself.",
-            "bullets": "Up to 2 years of battery life\nBLE 5.x, with LoRa available\nIP67, ±0.5 °C accuracy",
-            "price_note": "Price on request"
+            "text": "Wireless dish machine thermometer",
+            "bullets": "",
+            "price_note": "[PRICE]"
           }
         },
         "p2": {
@@ -50,97 +76,176 @@
           "settings": {
             "link": "/pages/contact",
             "badge": "Best value",
-            "kicker": "PlumSense-ready · Kit",
+            "kicker": "",
             "title": "Sensor Bundle Pack",
-            "text": "A complete wireless temperature monitoring system for one site, ready to deploy on day one.",
-            "bullets": "[N] × wireless temperature sensors — confirm model\n[Gateway, if included]\n[PlumSense subscription term]",
-            "price_note": "Price on request"
+            "text": "Complete monitoring system for one site",
+            "bullets": "",
+            "price_note": "[PRICE]"
+          }
+        },
+        "q1": {
+          "type": "quote",
+          "settings": {
+            "heading": "Several sites? Ask about volume pricing",
+            "text": "",
+            "button": "Get a quote",
+            "link": "/pages/contact"
           }
         }
       },
-      "block_order": ["p1", "p2"],
+      "block_order": [
+        "p1",
+        "p2",
+        "q1"
+      ],
       "settings": {
         "eyebrow": "Shop",
         "heading": "Shop the range",
-        "text": "Wireless temperature sensors and data loggers that work with your own platform through the API, so there's nothing new for your team to learn.",
+        "text": "",
         "view_all_label": "View all products",
         "view_all_link": "/collections/all",
         "fallback_label": "Contact sales",
-        "fallback_link": "/pages/contact"
-      }
-    },
-    "steps": {
-      "type": "tat-steps",
-      "blocks": {
-        "s1": { "type": "step", "settings": { "title": "Place your sensors", "text": "Put a wireless sensor wherever you need readings: fridges, freezers, cold rooms, storage areas or shipments." } },
-        "s2": { "type": "step", "settings": { "title": "Connect your data", "text": "Connect the sensors to PlumSense, or send readings to your own cloud with the REST API and data connectors." } },
-        "s3": { "type": "step", "settings": { "title": "Get alerts and reports", "text": "Set a limit for each unit and choose who hears about it. An email or SMS goes out when a reading drifts or a device goes offline, and every reading is kept for audits." } }
-      },
-      "block_order": ["s1", "s2", "s3"],
-      "settings": {
-        "eyebrow": "How it works",
-        "heading": "Set up automated temperature monitoring in three steps",
-        "text": "No paper logs to fill in and no readings to download by hand.",
-        "alt_bg": true
-      }
-    },
-    "compat": {
-      "type": "tat-compat",
-      "blocks": {
-        "c1": { "type": "row", "settings": { "software": "PlumSense", "status": "Native", "style": "native" } },
-        "c2": { "type": "row", "settings": { "software": "Your cloud, via REST API", "status": "Supported", "style": "ok" } },
-        "c3": { "type": "row", "settings": { "software": "Data connectors (export)", "status": "Supported", "style": "ok" } },
-        "c4": { "type": "row", "settings": { "software": "[Third-party platform]", "status": "[Confirm]", "style": "pending" } },
-        "c5": { "type": "row", "settings": { "software": "[Third-party platform]", "status": "[Confirm]", "style": "pending" } }
-      },
-      "block_order": ["c1", "c2", "c3", "c4", "c5"],
-      "settings": {
-        "eyebrow": "Compatibility",
-        "heading": "Works with PlumSense, and other software.",
-        "text": "Already use a food safety, building management or lab system? Check that it's supported before you buy. The list covers PlumSense and every third-party platform we have tested.",
-        "btn_label": "See the compatibility list",
-        "btn_link": "/pages/compatibility",
-        "col1": "Software",
-        "col2": "Status"
+        "fallback_link": "/pages/contact",
+        "style": "stack"
       }
     },
     "services": {
       "type": "tat-cards",
       "blocks": {
-        "sv1": { "type": "card", "settings": { "icon": "chart", "title": "PlumSense software", "text": "Temperature monitoring software for device, user and account management, with email and SMS alerts, audit-ready reports and APIs.", "link": "/pages/software", "link_label": "Explore PlumSense" } },
-        "sv2": { "type": "card", "settings": { "icon": "tool", "title": "Calibration services", "text": "Temperature sensor calibration that keeps readings accurate and your monitoring records ready for audits and inspections.", "link": "/pages/calibration-services", "link_label": "See calibration" } },
-        "sv3": { "type": "card", "settings": { "icon": "cloud", "title": "Cloud support", "text": "Help connecting sensor data to your own cloud, from first setup to ongoing support.", "link": "/pages/cloud-support", "link_label": "Get cloud support" } }
+        "sv1": {
+          "type": "card",
+          "settings": {
+            "icon": "chart",
+            "title": "PlumSense software",
+            "text": "",
+            "link": "/pages/software",
+            "link_label": ""
+          }
+        },
+        "sv2": {
+          "type": "card",
+          "settings": {
+            "icon": "tool",
+            "title": "Sensor calibration",
+            "text": "",
+            "link": "/pages/calibration-services",
+            "link_label": ""
+          }
+        },
+        "sv3": {
+          "type": "card",
+          "settings": {
+            "icon": "cloud",
+            "title": "Cloud support",
+            "text": "",
+            "link": "/pages/cloud-support",
+            "link_label": ""
+          }
+        }
       },
-      "block_order": ["sv1", "sv2", "sv3"],
+      "block_order": [
+        "sv1",
+        "sv2",
+        "sv3"
+      ],
       "settings": {
-        "eyebrow": "Services",
+        "eyebrow": "",
         "heading": "Software and support behind every sensor",
         "center": false,
         "columns": 3,
-        "alt_bg": false
+        "alt_bg": false,
+        "show_media": true
       }
     },
     "industries": {
       "type": "tat-industries",
       "blocks": {
-        "i1": { "type": "industry", "settings": { "title": "Healthcare", "text": "Vaccine and pharmacy temperature monitoring" } },
-        "i2": { "type": "industry", "settings": { "title": "Food safety", "text": "Restaurant coolers, freezers and dish machines" } },
-        "i3": { "type": "industry", "settings": { "title": "Cold chain", "text": "Cold storage, warehouses and distribution" } },
-        "i4": { "type": "industry", "settings": { "title": "Transport", "text": "Temperature of cargo in transit" } },
-        "i5": { "type": "industry", "settings": { "title": "Asset tracking", "text": "Condition and location" } }
+        "i1": {
+          "type": "industry",
+          "settings": {
+            "title": "Healthcare",
+            "text": ""
+          }
+        },
+        "i2": {
+          "type": "industry",
+          "settings": {
+            "title": "Food safety",
+            "text": ""
+          }
+        },
+        "i3": {
+          "type": "industry",
+          "settings": {
+            "title": "Cold chain",
+            "text": ""
+          }
+        },
+        "i4": {
+          "type": "industry",
+          "settings": {
+            "title": "Transport",
+            "text": ""
+          }
+        },
+        "i5": {
+          "type": "industry",
+          "settings": {
+            "title": "Asset tracking",
+            "text": ""
+          }
+        }
       },
-      "block_order": ["i1", "i2", "i3", "i4", "i5"],
-      "settings": { "heading": "Used across" }
+      "block_order": [
+        "i1",
+        "i2",
+        "i3",
+        "i4",
+        "i5"
+      ],
+      "settings": {
+        "heading": "Used across",
+        "style": "tiles"
+      }
     },
     "faq": {
       "type": "tat-faq",
       "blocks": {
-        "q1": { "type": "question", "settings": { "question": "What is a wireless temperature monitoring system?", "answer": "<p>Wireless sensors measure temperature on a schedule and send each reading to cloud software. The software keeps the log, shows live readings on any device and sends an alert when a unit goes out of range.</p>" } },
-        "q2": { "type": "question", "settings": { "question": "Is a temperature sensor the same as a data logger?", "answer": "<p>A sensor takes the reading. A data logger also stores readings over time. A wireless temperature data logger does both and uploads its history on its own, so nobody has to plug in a USB logger to collect it.</p>" } },
-        "q3": { "type": "question", "settings": { "question": "Can I use the sensors without PlumSense?", "answer": "<p>Yes. Send readings to your own cloud or platform through the REST API and data connectors. [Confirm whether any features need a PlumSense plan.]</p>" } },
-        "q4": { "type": "question", "settings": { "question": "What temperature should a dish machine's final rinse reach?", "answer": "<p>Under the FDA Food Code, the hot-water sanitizing rinse must reach at least 180 °F at the manifold, or 165 °F on a stationary-rack, single-temperature machine. DishPuck checks and records it each cycle.</p>" } }
+        "q1": {
+          "type": "question",
+          "settings": {
+            "question": "What is a wireless temperature monitoring system?",
+            "answer": "<p>Wireless sensors measure temperature on a schedule and send each reading to cloud software. The software keeps the log, shows live readings on any device and sends an alert when a unit goes out of range.</p>"
+          }
+        },
+        "q2": {
+          "type": "question",
+          "settings": {
+            "question": "Is a temperature sensor the same as a data logger?",
+            "answer": "<p>A sensor takes the reading. A data logger also stores readings over time. A wireless temperature data logger does both and uploads its history on its own, so nobody has to plug in a USB logger to collect it.</p>"
+          }
+        },
+        "q3": {
+          "type": "question",
+          "settings": {
+            "question": "Can I use the sensors without PlumSense?",
+            "answer": "<p>Yes. Send readings to your own cloud or platform through the REST API and data connectors. [Confirm whether any features need a PlumSense plan.]</p>"
+          }
+        },
+        "q4": {
+          "type": "question",
+          "settings": {
+            "question": "What temperature should a dish machine's final rinse reach?",
+            "answer": "<p>Under the FDA Food Code, the hot-water sanitizing rinse must reach at least 180 °F at the manifold, or 165 °F on a stationary-rack, single-temperature machine. DishPuck checks and records it each cycle.</p>"
+          }
+        }
       },
-      "block_order": ["q1", "q2", "q3", "q4"],
+      "block_order": [
+        "q1",
+        "q2",
+        "q3",
+        "q4"
+      ],
       "settings": {
         "eyebrow": "FAQ",
         "heading": "Questions buyers ask first",
@@ -154,7 +259,7 @@
       "type": "tat-cta-band",
       "settings": {
         "heading": "See your sensors on PlumSense",
-        "text": "A short walkthrough of alerts, reports and device management, with an engineer who can answer your integration questions.",
+        "text": "A short walkthrough with an engineer.",
         "btn1_label": "Book a demo",
         "btn1_link": "/pages/book-demo",
         "btn2_label": "Contact sales",
@@ -165,33 +270,157 @@
     "resources": {
       "type": "tat-cards",
       "blocks": {
-        "b1": { "type": "card", "settings": { "icon": "none", "tag": "Blog", "title": "Commercial dishwasher temperature requirements: wash, rinse and final rinse", "meta": "[Date] · [Read time]", "link": "/blogs/blog", "link_label": "Read the guide" } },
-        "b2": { "type": "card", "settings": { "icon": "none", "tag": "Case study", "title": "[Customer name]: [result in one line]", "meta": "[Industry]", "link": "/blogs/case-studies", "link_label": "Read the case study" } },
-        "b3": { "type": "card", "settings": { "icon": "none", "tag": "News", "title": "[Latest news or press release]", "meta": "[Date]", "link": "/blogs/news", "link_label": "Read more" } }
+        "b1": {
+          "type": "card",
+          "settings": {
+            "icon": "none",
+            "tag": "Blog",
+            "title": "Commercial dishwasher temperature requirements: wash, rinse and final rinse",
+            "meta": "",
+            "link": "/blogs/blog",
+            "link_label": ""
+          }
+        },
+        "b2": {
+          "type": "card",
+          "settings": {
+            "icon": "none",
+            "tag": "Case study",
+            "title": "[Customer name]: [result in one line]",
+            "meta": "",
+            "link": "/blogs/case-studies",
+            "link_label": ""
+          }
+        },
+        "b3": {
+          "type": "card",
+          "settings": {
+            "icon": "none",
+            "tag": "News",
+            "title": "[Latest news or press release]",
+            "meta": "",
+            "link": "/blogs/news",
+            "link_label": ""
+          }
+        }
       },
-      "block_order": ["b1", "b2", "b3"],
+      "block_order": [
+        "b1",
+        "b2",
+        "b3"
+      ],
       "settings": {
-        "eyebrow": "Resources",
+        "eyebrow": "",
         "heading": "Guides, case studies and news",
         "center": false,
         "columns": 3,
-        "alt_bg": false
+        "alt_bg": false,
+        "show_media": true,
+        "view_all_label": "See all",
+        "view_all_link": "/blogs/blog"
       }
     },
-    "support": {
-      "type": "tat-cards",
+    "how": {
+      "type": "tat-how-visual",
       "blocks": {
-        "t1": { "type": "card", "settings": { "icon": "ticket", "title": "Raise a ticket", "text": "Questions about setup, alerts or a device.", "link": "/pages/raise-ticket", "link_label": "Open a ticket" } },
-        "t2": { "type": "card", "settings": { "icon": "box", "title": "Track your order", "text": "See where your shipment is, step by step.", "link": "/pages/track-order", "link_label": "Track order" } },
-        "t3": { "type": "card", "settings": { "icon": "phone", "title": "Talk to us", "text": "Phone, email or chat. +1 857 770 1555", "link": "/pages/support", "link_label": "Support options" } }
+        "s1": {
+          "type": "step",
+          "settings": {
+            "title": "Place your sensors",
+            "text": "Fridges, freezers, cold rooms, dish machines."
+          }
+        },
+        "s2": {
+          "type": "step",
+          "settings": {
+            "title": "Connect your data",
+            "text": "PlumSense, or your own cloud via API."
+          }
+        },
+        "s3": {
+          "type": "step",
+          "settings": {
+            "title": "Get alerts and reports",
+            "text": "Email or SMS when a reading drifts."
+          }
+        }
       },
-      "block_order": ["t1", "t2", "t3"],
+      "block_order": [
+        "s1",
+        "s2",
+        "s3"
+      ],
       "settings": {
-        "center": false,
-        "columns": 3,
+        "callout1": "Sensor in the cooler",
+        "callout2": "DishPuck in the rack",
+        "alert_title": "SMS: Cooler 2 above limit",
+        "alert_meta": "Sent to kitchen manager · just now",
+        "eyebrow": "How it works",
+        "heading": "Set up automated temperature monitoring in three steps",
         "alt_bg": true
+      }
+    },
+    "compat2": {
+      "type": "tat-compat-cards",
+      "settings": {
+        "eyebrow": "Compatibility",
+        "heading": "Works with PlumSense, and other software",
+        "text": "Use our platform, or keep the one your team already runs.",
+        "native_tag": "Native",
+        "native_title": "PlumSense",
+        "native_text": "Alerts, reports and devices in one place",
+        "native_link": "/pages/software",
+        "chart_label": "Walk-in cooler · last 24 h",
+        "chart_value": "37.4 °F",
+        "open_tag": "Open",
+        "open_title": "Your own platform",
+        "open_text": "REST API and data connectors",
+        "open_link": "/pages/cloud-support",
+        "code": "// sample reading, for illustration\n{ \"sensor\": \"Walk-in cooler\",\n  \"temp_f\": 37.4,\n  \"status\": \"ok\" }",
+        "btn_label": "",
+        "btn_link": "/pages/compatibility"
+      }
+    },
+    "help": {
+      "type": "tat-help-strip",
+      "blocks": {
+        "h1": {
+          "type": "link",
+          "settings": {
+            "label": "Raise a ticket",
+            "link": "/pages/raise-ticket",
+            "icon": "ticket"
+          }
+        },
+        "h2": {
+          "type": "link",
+          "settings": {
+            "label": "Track your order",
+            "link": "/pages/track-order",
+            "icon": "box"
+          }
+        }
+      },
+      "block_order": [
+        "h1",
+        "h2"
+      ],
+      "settings": {
+        "heading": "Need a hand?",
+        "phone": "+1 857 770 1555"
       }
     }
   },
-  "order": ["hero", "shop", "steps", "compat", "services", "industries", "faq", "cta", "resources", "support"]
+  "order": [
+    "hero",
+    "shop",
+    "how",
+    "compat2",
+    "services",
+    "industries",
+    "cta",
+    "resources",
+    "faq",
+    "help"
+  ]
 }

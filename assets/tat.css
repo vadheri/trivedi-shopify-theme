@@ -327,3 +327,106 @@
 .tat-faq__item .tat-rte { padding-bottom: 2.2rem; }
 .tat-faq__item .tat-rte p { margin: 0; }
 @media (max-width: 989px) { .tat-faq { grid-template-columns: 1fr; gap: 3.2rem; } }
+
+/* ===== Home V2 · visual-led (Dec 2026): photo hero, stacked product cards, visual steps, compat cards, tiles, help strip ===== */
+.placeholder-svg { background: #d6e4ef; fill: #9fb6c9; }
+
+/* Hero: photo with readings card */
+.tat-hdash--visual .tat-hdash__grid { grid-template-columns: 1fr 1.1fr; }
+.tat-hdash--visual .tat-h1 { font-size: clamp(3.4rem, 3.4vw, 4.8rem); }
+.tat-hdash__visual { position: relative; padding-bottom: 4rem; }
+.tat-hdash__photo { border-radius: 24px; overflow: hidden; aspect-ratio: 5 / 4; background: #d6e4ef; }
+.tat-hdash__photo img, .tat-hdash__photo .placeholder-svg { width: 100%; height: 100%; object-fit: cover; display: block; }
+.tat-panel--card { position: absolute; left: -3.2rem; bottom: 0; width: min(36rem, 80%); padding: 2rem; border-radius: 16px; }
+.tat-panel--card .tat-panel__head { margin-bottom: 1.2rem; }
+.tat-panel__rows { list-style: none; margin: 0; padding: 0; display: grid; gap: .8rem; }
+.tat-panel__rows .tat-reading { flex-direction: row; justify-content: space-between; align-items: center; gap: 1.2rem; padding: 1.2rem 1.4rem; }
+.tat-panel__rows .tat-reading__name { font-size: 1.35rem; }
+.tat-panel__rows .tat-reading__value { font-size: 1.8rem; margin: 0; white-space: nowrap; }
+@media (max-width: 989px) {
+  .tat-hdash--visual .tat-hdash__grid { grid-template-columns: 1fr; }
+  .tat-panel--card { position: relative; left: auto; bottom: auto; width: auto; margin: -6rem 1.6rem 0; }
+  .tat-hdash__visual { padding-bottom: 0; }
+}
+
+/* Shop: stacked cards + volume pricing tile */
+.tat-range--stack { grid-template-columns: repeat(3, 1fr); align-items: stretch; }
+.tat-range--stack .tat-pcard { grid-template-columns: 1fr; }
+.tat-range--stack .tat-pcard__media { min-height: 0; aspect-ratio: 4 / 3; }
+.tat-pcard__titlerow { display: flex; justify-content: space-between; align-items: baseline; gap: 1.2rem; }
+.tat-pcard__titlerow .tat-card__price { margin: 0; white-space: nowrap; font-weight: 700; }
+.tat-quote { display: flex; flex-direction: column; justify-content: flex-end; gap: 1.6rem; padding: 3.2rem; border-radius: 20px; background: linear-gradient(160deg, var(--tat-navy-2) 0%, var(--tat-navy) 100%); color: #fff; min-height: 28rem; }
+.tat-quote__title { font-size: 2.4rem; font-weight: 700; line-height: 1.25; margin: 0; color: #fff; }
+.tat-quote__text { margin: 0; color: rgba(255,255,255,.75); font-size: 1.5rem; }
+.tat-quote .tat-btn { align-self: flex-start; }
+@media (max-width: 1099px) { .tat-range--stack { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 599px) { .tat-range--stack { grid-template-columns: 1fr; } }
+
+/* How it works: photo with callouts */
+.tat-how { display: grid; grid-template-columns: 1.1fr 1fr; gap: 6rem; align-items: center; }
+.tat-how__visual { position: relative; }
+.tat-how__photo { border-radius: 24px; overflow: hidden; aspect-ratio: 4 / 3; background: #d6e4ef; }
+.tat-how__photo img, .tat-how__photo .placeholder-svg { width: 100%; height: 100%; object-fit: cover; display: block; }
+.tat-how__callouts { list-style: none; margin: 0; padding: 0; }
+.tat-callout { position: absolute; display: flex; align-items: center; gap: 1rem; background: #fff; border-radius: 999px; padding: .8rem 1.6rem .8rem .8rem; font-size: 1.4rem; font-weight: 600; box-shadow: 0 12px 30px rgba(11,31,51,.18); color: var(--tat-text); }
+.tat-callout > span { flex: none; display: inline-flex; align-items: center; justify-content: center; width: 2.8rem; height: 2.8rem; border-radius: 50%; background: var(--tat-blue); color: #fff; font-size: 1.3rem; }
+.tat-callout--1 { top: 8%; left: 6%; }
+.tat-callout--2 { top: 42%; right: 6%; }
+.tat-callout--alert { bottom: 6%; left: 6%; right: 18%; border-radius: 16px; align-items: flex-start; padding: 1.2rem 1.6rem 1.2rem 1.2rem; }
+.tat-callout--alert > span { background: #d64545; }
+.tat-callout--alert strong { display: block; }
+.tat-callout--alert small { display: block; font-weight: 400; color: var(--tat-muted); font-size: 1.25rem; margin-top: .2rem; }
+.tat-how__steps { list-style: none; margin: 3.2rem 0 0; padding: 0; display: grid; gap: 2.4rem; }
+.tat-how__steps li { display: grid; grid-template-columns: 6rem 1fr; gap: 1.6rem; align-items: start; padding-bottom: 2.4rem; border-bottom: 1px solid var(--tat-border); }
+.tat-how__steps li:last-child { border-bottom: 0; padding-bottom: 0; }
+.tat-how__steps .tat-step__num { margin: 0; font-size: 3rem; }
+.tat-how__steps .tat-card__title { margin-top: 0; }
+.tat-how__steps .tat-card__text { margin: .4rem 0 0; }
+@media (max-width: 989px) { .tat-how { grid-template-columns: 1fr; gap: 4rem; } }
+@media (max-width: 599px) { .tat-callout { font-size: 1.25rem; } .tat-callout--2 { top: 30%; } .tat-callout--alert { right: 6%; } }
+
+/* Compatibility cards */
+.tat-ccards { display: grid; grid-template-columns: 1fr 1fr; gap: 2.4rem; margin-top: 4.8rem; }
+.tat-ccard { display: flex; flex-direction: column; align-items: flex-start; gap: 1rem; padding: 2.4rem; border: 1px solid var(--tat-border); border-radius: 20px; background: #fff; text-decoration: none; color: var(--tat-text); transition: box-shadow .2s, transform .2s; }
+.tat-ccard:hover { box-shadow: 0 18px 40px rgba(11,31,51,.1); transform: translateY(-2px); }
+.tat-ccard .tat-card__title, .tat-ccard .tat-card__text { margin: 0; }
+.tat-ccard__demo { align-self: stretch; border-radius: 14px; margin-bottom: 1.4rem; min-height: 18rem; }
+.tat-ccard__demo--chart { background: var(--tat-sky); padding: 2rem; display: flex; flex-direction: column; justify-content: space-between; }
+.tat-ccard__demohead { display: flex; justify-content: space-between; align-items: baseline; font-size: 1.35rem; color: var(--tat-muted); }
+.tat-ccard__demohead strong { font-size: 2.4rem; color: var(--tat-text); }
+.tat-ccard__demo svg { width: 100%; height: 9rem; }
+.tat-ccard__band { fill: rgba(0,119,182,.08); }
+.tat-ccard__line { fill: none; stroke: var(--tat-blue); stroke-width: 2.5; vector-effect: non-scaling-stroke; }
+.tat-ccard__demo--code { background: var(--tat-navy); padding: 2rem; display: flex; align-items: center; }
+.tat-ccard__demo--code pre { margin: 0; white-space: pre-wrap; color: #cfe8f7; font-size: 1.35rem; line-height: 1.6; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+.tat-ccards__cta { margin-top: 3.2rem; }
+@media (max-width: 799px) { .tat-ccards { grid-template-columns: 1fr; } }
+
+/* Cards with images on every card */
+.tat-card__media .placeholder-svg { width: 100%; height: 100%; }
+
+/* Industries as photo tiles */
+.tat-industries--tiles { grid-template-columns: 1fr; gap: 2.4rem; border: 0; padding-top: 0; padding-bottom: 0; }
+.tat-industries--tiles .tat-industries__list { grid-template-columns: repeat(5, 1fr); gap: 1.6rem; }
+.tat-industries--tiles li { position: relative; }
+.tat-industries--tiles a, .tat-industries--tiles li > strong { position: relative; }
+.tat-industries__media { display: block; aspect-ratio: 3 / 4; border-radius: 16px; overflow: hidden; background: #d6e4ef; margin-bottom: 1.2rem; }
+.tat-industries__media img, .tat-industries__media .placeholder-svg { width: 100%; height: 100%; object-fit: cover; display: block; }
+@media (max-width: 989px) { .tat-industries--tiles .tat-industries__list { grid-template-columns: repeat(3, 1fr); } }
+@media (max-width: 599px) { .tat-industries--tiles .tat-industries__list { grid-template-columns: 1fr 1fr; } }
+
+/* FAQ: minus when open */
+.tat-faq__item[open] summary::after { content: "\2212"; transform: none; }
+
+/* Help strip */
+.tat-help { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 2rem; padding: 2.4rem 3.2rem; border-radius: 20px; background: var(--tat-sky); }
+.tat-help__title { margin: 0; font-size: 2.2rem; }
+.tat-help__links { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 1rem 2.8rem; }
+.tat-help__links a { display: inline-flex; align-items: center; gap: .8rem; font-weight: 600; font-size: 1.5rem; color: var(--tat-text); text-decoration: none; }
+.tat-help__links a:hover { color: var(--tat-blue); }
+.tat-help__icon { display: inline-flex; width: 2rem; height: 2rem; color: var(--tat-blue); }
+.tat-help__icon svg { width: 100%; height: 100%; }
+
+/* Footer payment icons */
+.tat-footer__pay { display: flex; flex-wrap: wrap; gap: .8rem; list-style: none; margin: 0; padding: 0; }
+.tat-pay-icon { width: 3.8rem; height: 2.4rem; }
