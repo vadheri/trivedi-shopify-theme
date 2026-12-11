@@ -42,8 +42,11 @@
       ],
       "settings": {
         "legal_menu": "footer-legal",
-        "show_newsletter": false,
-        "copyright": "Trivedi Advanced Technologies LLC"
+        "show_newsletter": true,
+        "copyright": "Trivedi Advanced Technologies LLC",
+        "news_heading": "Product updates and new sensors",
+        "news_text": "New products, firmware notes and PlumSense features. No spam.",
+        "show_payment_icons": true
       }
     }
   },

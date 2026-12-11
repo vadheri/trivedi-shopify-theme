@@ -1,12 +1,22 @@
+{%- comment -%} TAT industries: "Used across" as a text strip (V1) or photo tiles (V2, visual-led). {%- endcomment -%}
 <section class="tat-section tat-section--tight">
-  <div class="tat-container tat-industries">
+  <div class="tat-container tat-industries{% if section.settings.style == 'tiles' %} tat-industries--tiles{% endif %}">
     {%- if section.settings.heading != blank -%}<h2 class="tat-industries__title">{{ section.settings.heading | escape }}</h2>{%- endif -%}
     <ul class="tat-industries__list">
       {%- for block in section.blocks -%}
         <li {{ block.shopify_attributes }}>
           {%- if block.settings.link != blank -%}<a href="{{ block.settings.link }}">{%- endif -%}
+          {%- if section.settings.style == 'tiles' -%}
+            <span class="tat-industries__media">
+              {%- if block.settings.image != blank -%}
+                {{ block.settings.image | image_url: width: 600 | image_tag: loading: 'lazy', alt: '', sizes: '(min-width: 990px) 240px, 50vw', widths: '300, 450, 600' }}
+              {%- else -%}
+                {{ 'image' | placeholder_svg_tag: 'placeholder-svg' }}
+              {%- endif -%}
+            </span>
+          {%- endif -%}
           <strong>{{ block.settings.title | escape }}</strong>
-          <span>{{ block.settings.text | escape }}</span>
+          {%- if block.settings.text != blank -%}<span>{{ block.settings.text | escape }}</span>{%- endif -%}
           {%- if block.settings.link != blank -%}</a>{%- endif -%}
         </li>
       {%- endfor -%}
@@ -19,12 +29,17 @@
   "name": "TAT industries strip",
   "max_blocks": 6,
   "settings": [
-    { "type": "text", "id": "heading", "label": "Label", "default": "Used across" }
+    { "type": "text", "id": "heading", "label": "Label", "default": "Used across" },
+    { "type": "select", "id": "style", "label": "Style", "default": "text", "options": [
+      { "value": "text", "label": "Text strip" },
+      { "value": "tiles", "label": "Photo tiles" }
+    ] }
   ],
   "blocks": [
     { "type": "industry", "name": "Industry", "settings": [
       { "type": "text", "id": "title", "label": "Industry", "default": "Food safety" },
       { "type": "text", "id": "text", "label": "Detail" },
+      { "type": "image_picker", "id": "image", "label": "Photo (tiles style)" },
       { "type": "url", "id": "link", "label": "Link" }
     ] }
   ],

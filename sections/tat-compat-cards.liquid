@@ -1,0 +1,66 @@
+{%- comment -%}
+  TAT compatibility as two cards: "Native" (PlumSense, with a sample 24 h chart) and "Open" (your own
+  platform, with a sample JSON reading). Chart and JSON are illustrations, not live data.
+{%- endcomment -%}
+<section class="tat-section">
+  <div class="tat-container">
+    <div class="tat-center">
+      {%- if section.settings.eyebrow != blank -%}<span class="tat-eyebrow">{{ section.settings.eyebrow | escape }}</span>{%- endif -%}
+      <h2 class="tat-h2">{{ section.settings.heading | escape }}</h2>
+      {%- if section.settings.text != blank -%}<p class="tat-lead">{{ section.settings.text | escape }}</p>{%- endif -%}
+    </div>
+    <div class="tat-ccards">
+      <a class="tat-ccard" href="{{ section.settings.native_link | default: '/pages/software' }}">
+        <div class="tat-ccard__demo tat-ccard__demo--chart" aria-hidden="true">
+          <div class="tat-ccard__demohead"><span>{{ section.settings.chart_label | escape }}</span><strong>{{ section.settings.chart_value | escape }}</strong></div>
+          <svg viewBox="0 0 320 90" preserveAspectRatio="none" focusable="false">
+            <path class="tat-ccard__band" d="M0 30 H320 V62 H0 Z"/>
+            <path class="tat-ccard__line" d="M0 48 L20 46 L40 50 L60 44 L80 47 L100 42 L120 45 L140 49 L160 43 L180 46 L200 41 L220 44 L240 48 L260 45 L280 43 L300 46 L320 44"/>
+          </svg>
+        </div>
+        <span class="tat-status tat-status--native">{{ section.settings.native_tag | escape }}</span>
+        <h3 class="tat-card__title">{{ section.settings.native_title | escape }}</h3>
+        <p class="tat-card__text">{{ section.settings.native_text | escape }}</p>
+      </a>
+      <a class="tat-ccard" href="{{ section.settings.open_link | default: '/pages/cloud-support' }}">
+        <div class="tat-ccard__demo tat-ccard__demo--code" aria-hidden="true">
+          <pre><code>{{ section.settings.code | escape }}</code></pre>
+        </div>
+        <span class="tat-status tat-status--ok">{{ section.settings.open_tag | escape }}</span>
+        <h3 class="tat-card__title">{{ section.settings.open_title | escape }}</h3>
+        <p class="tat-card__text">{{ section.settings.open_text | escape }}</p>
+      </a>
+    </div>
+    {%- if section.settings.btn_label != blank -%}
+      <div class="tat-center tat-ccards__cta"><a class="tat-btn tat-btn--outline" href="{{ section.settings.btn_link | default: '/pages/compatibility' }}">{{ section.settings.btn_label | escape }}</a></div>
+    {%- endif -%}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "TAT compatibility cards",
+  "settings": [
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "Compatibility" },
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Works with PlumSense, and other software" },
+    { "type": "textarea", "id": "text", "label": "Text", "default": "Use our platform, or keep the one your team already runs." },
+    { "type": "header", "content": "Native card" },
+    { "type": "text", "id": "native_tag", "label": "Tag", "default": "Native" },
+    { "type": "text", "id": "native_title", "label": "Title", "default": "PlumSense" },
+    { "type": "text", "id": "native_text", "label": "Text", "default": "Alerts, reports and devices in one place" },
+    { "type": "url", "id": "native_link", "label": "Link" },
+    { "type": "text", "id": "chart_label", "label": "Sample chart label", "default": "Walk-in cooler · last 24 h" },
+    { "type": "text", "id": "chart_value", "label": "Sample chart value", "default": "37.4 °F" },
+    { "type": "header", "content": "Open card" },
+    { "type": "text", "id": "open_tag", "label": "Tag", "default": "Open" },
+    { "type": "text", "id": "open_title", "label": "Title", "default": "Your own platform" },
+    { "type": "text", "id": "open_text", "label": "Text", "default": "REST API and data connectors" },
+    { "type": "url", "id": "open_link", "label": "Link" },
+    { "type": "textarea", "id": "code", "label": "Sample code", "default": "// sample reading, for illustration\n{ \"sensor\": \"Walk-in cooler\",\n  \"temp_f\": 37.4,\n  \"status\": \"ok\" }" },
+    { "type": "header", "content": "Button" },
+    { "type": "text", "id": "btn_label", "label": "Button", "default": "See the compatibility list" },
+    { "type": "url", "id": "btn_link", "label": "Button link" }
+  ],
+  "presets": [ { "name": "TAT compatibility cards" } ]
+}
+{% endschema %}
