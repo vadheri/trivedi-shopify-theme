@@ -1,7 +1,9 @@
 {%- comment -%}
-  TAT "Shop the range": one block per product. Picks the store product when set (price + add to cart);
-  otherwise shows the block's own text so unreleased products can be previewed.
-  Add to cart only shows for products that are available and priced above zero.
+  TAT "Shop the range": product blocks + an optional "volume pricing" quote tile.
+  A product block uses the store product when set (price + add to cart), otherwise its own text so
+  unreleased products can be previewed.
+  Add to cart is shown only for a product that is available, priced above zero and has a single variant.
+  Products with several variants (e.g. Dishpuck BLE / LoRa) link to the product page so the buyer picks one.
 {%- endcomment -%}
 <section class="tat-section">
   <div class="tat-container">
@@ -16,8 +18,17 @@
       {%- endif -%}
     </div>
 
-    <div class="tat-range">
+    <div class="tat-range tat-range--{{ section.settings.style }}">
       {%- for block in section.blocks -%}
+        {%- if block.type == 'quote' -%}
+          <aside class="tat-quote" {{ block.shopify_attributes }}>
+            <p class="tat-quote__title">{{ block.settings.heading | escape }}</p>
+            {%- if block.settings.text != blank -%}<p class="tat-quote__text">{{ block.settings.text | escape }}</p>{%- endif -%}
+            <a class="tat-btn tat-btn--white tat-btn--sm" href="{{ block.settings.link | default: '/pages/contact' }}">{{ block.settings.button | escape }}</a>
+          </aside>
+          {%- continue -%}
+        {%- endif -%}
+
         {%- assign p = block.settings.product -%}
         {%- assign url = block.settings.link -%}
         {%- if p != blank -%}{%- assign url = p.url -%}{%- endif -%}
@@ -25,9 +36,9 @@
           <a class="tat-pcard__media" href="{{ url | default: '#' }}" tabindex="-1" aria-hidden="true">
             {%- if block.settings.badge != blank -%}<span class="tat-badge">{{ block.settings.badge | escape }}</span>{%- endif -%}
             {%- if block.settings.image != blank -%}
-              {{ block.settings.image | image_url: width: 900 | image_tag: loading: 'lazy', alt: '', sizes: '(min-width: 990px) 560px, 100vw', widths: '450, 700, 900' }}
+              {{ block.settings.image | image_url: width: 900 | image_tag: loading: 'lazy', alt: '', sizes: '(min-width: 990px) 420px, 100vw', widths: '450, 700, 900' }}
             {%- elsif p != blank and p.featured_media -%}
-              {{ p.featured_media | image_url: width: 900 | image_tag: loading: 'lazy', alt: '', sizes: '(min-width: 990px) 560px, 100vw', widths: '450, 700, 900' }}
+              {{ p.featured_media | image_url: width: 900 | image_tag: loading: 'lazy', alt: '', sizes: '(min-width: 990px) 420px, 100vw', widths: '450, 700, 900' }}
             {%- elsif block.settings.use_dishpuck_asset -%}
               <img src="{{ 'dishpuck-d700.png' | asset_url }}" alt="" width="502" height="502" loading="lazy">
             {%- else -%}
@@ -36,7 +47,16 @@
           </a>
           <div class="tat-pcard__body">
             {%- if block.settings.kicker != blank -%}<span class="tat-pcard__kicker">{{ block.settings.kicker | escape }}</span>{%- endif -%}
-            <h3 class="tat-card__title"><a href="{{ url | default: '#' }}">{{ block.settings.title | default: p.title | escape }}</a></h3>
+            <div class="tat-pcard__titlerow">
+              <h3 class="tat-card__title"><a href="{{ url | default: '#' }}">{{ block.settings.title | default: p.title | escape }}</a></h3>
+              <span class="tat-card__price">
+                {%- if p != blank and p.price > 0 -%}
+                  {%- if p.price_varies -%}From {% endif -%}{{ p.price | money }}
+                {%- else -%}
+                  {{ block.settings.price_note | escape }}
+                {%- endif -%}
+              </span>
+            </div>
             {%- if block.settings.text != blank -%}<p class="tat-card__text">{{ block.settings.text | escape }}</p>{%- endif -%}
             {%- if block.settings.bullets != blank -%}
               <ul class="tat-pcard__list">
@@ -45,17 +65,17 @@
               </ul>
             {%- endif -%}
             <div class="tat-pcard__foot">
-              <span class="tat-card__price">
-                {%- if p != blank and p.price > 0 -%}{{ p.price | money }}{%- else -%}{{ block.settings.price_note | escape }}{%- endif -%}
-              </span>
               <div class="tat-btn-row">
-                <a class="tat-btn tat-btn--outline tat-btn--sm" href="{{ url | default: '#' }}">Details</a>
-                {%- if p != blank and p.available and p.price > 0 -%}
+                {%- if p != blank and p.available and p.price > 0 and p.has_only_default_variant -%}
                   {%- form 'product', p, class: 'tat-pcard__form' -%}
                     <input type="hidden" name="id" value="{{ p.selected_or_first_available_variant.id }}">
                     <button type="submit" class="tat-btn tat-btn--primary tat-btn--sm">Add to cart</button>
                   {%- endform -%}
+                  <a class="tat-btn tat-btn--outline tat-btn--sm" href="{{ url }}">Details</a>
+                {%- elsif p != blank and p.available and p.price > 0 -%}
+                  <a class="tat-btn tat-btn--primary tat-btn--sm" href="{{ url }}">Choose options</a>
                 {%- else -%}
+                  <a class="tat-btn tat-btn--outline tat-btn--sm" href="{{ url | default: '#' }}">Details</a>
                   <a class="tat-btn tat-btn--primary tat-btn--sm" href="{{ section.settings.fallback_link | default: '/pages/contact' }}">{{ section.settings.fallback_label | default: 'Contact sales' | escape }}</a>
                 {%- endif -%}
               </div>
@@ -72,6 +92,10 @@
   "name": "TAT shop the range",
   "max_blocks": 4,
   "settings": [
+    { "type": "select", "id": "style", "label": "Card style", "default": "row", "options": [
+      { "value": "row", "label": "Image beside text" },
+      { "value": "stack", "label": "Image on top (visual)" }
+    ] },
     { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "Shop" },
     { "type": "text", "id": "heading", "label": "Heading", "default": "Shop the range" },
     { "type": "textarea", "id": "text", "label": "Intro" },
@@ -95,6 +119,17 @@
         { "type": "textarea", "id": "text", "label": "Description" },
         { "type": "textarea", "id": "bullets", "label": "Bullet list (one per line)" },
         { "type": "text", "id": "price_note", "label": "Text when no price", "default": "Price on request" }
+      ]
+    },
+    {
+      "type": "quote",
+      "name": "Volume pricing tile",
+      "limit": 1,
+      "settings": [
+        { "type": "text", "id": "heading", "label": "Heading", "default": "Several sites? Ask about volume pricing" },
+        { "type": "textarea", "id": "text", "label": "Text" },
+        { "type": "text", "id": "button", "label": "Button", "default": "Get a quote" },
+        { "type": "url", "id": "link", "label": "Button link" }
       ]
     }
   ],

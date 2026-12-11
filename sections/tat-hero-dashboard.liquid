@@ -1,8 +1,11 @@
 {%- comment -%}
   TAT hero with a "site overview" panel of sample sensor readings.
   Readings are static, editable sample content (not live data) — keep the "Sample readings" note visible.
+  Layout "panel": dark panel grid (V1). Layout "visual": large photo with a compact readings card on top (V2, visual-led).
 {%- endcomment -%}
-<section class="tat-hdash">
+{%- assign visual = false -%}
+{%- if section.settings.layout == 'visual' -%}{%- assign visual = true -%}{%- endif -%}
+<section class="tat-hdash{% if visual %} tat-hdash--visual{% endif %}">
   <div class="tat-container tat-hdash__grid">
     <div class="tat-hdash__copy">
       {%- if section.settings.eyebrow != blank -%}<span class="tat-eyebrow">{{ section.settings.eyebrow | escape }}</span>{%- endif -%}
@@ -12,8 +15,8 @@
         {%- if section.settings.btn1_label != blank -%}<a class="tat-btn tat-btn--primary" href="{{ section.settings.btn1_link | default: '/collections/all' }}">{{ section.settings.btn1_label | escape }}</a>{%- endif -%}
         {%- if section.settings.btn2_label != blank -%}<a class="tat-btn tat-btn--outline" href="{{ section.settings.btn2_link | default: '/pages/compatibility' }}">{{ section.settings.btn2_label | escape }}</a>{%- endif -%}
       </div>
-      {%- assign chips = section.settings.chips | newline_to_br | split: '<br />' -%}
       {%- if section.settings.chips != blank -%}
+        {%- assign chips = section.settings.chips | newline_to_br | split: '<br />' -%}
         <ul class="tat-chips" aria-label="Highlights">
           {%- for chip in chips -%}
             {%- assign c = chip | strip -%}
@@ -23,26 +26,53 @@
       {%- endif -%}
     </div>
 
-    <div class="tat-panel" aria-label="{{ section.settings.panel_title | escape }}">
-      <div class="tat-panel__head">
-        <span>{{ section.settings.panel_title | escape }} &middot; {{ section.blocks.size }} sensors</span>
-        <span class="tat-panel__live"><i aria-hidden="true"></i>Live</span>
+    {%- if visual -%}
+      <div class="tat-hdash__visual">
+        <div class="tat-hdash__photo">
+          {%- if section.settings.image != blank -%}
+            {{ section.settings.image | image_url: width: 1400 | image_tag: loading: 'eager', fetchpriority: 'high', alt: section.settings.image.alt, sizes: '(min-width: 990px) 640px, 100vw', widths: '600, 900, 1200, 1400' }}
+          {%- else -%}
+            {{ 'lifestyle-2' | placeholder_svg_tag: 'placeholder-svg' }}
+          {%- endif -%}
+        </div>
+        <div class="tat-panel tat-panel--card" aria-label="{{ section.settings.panel_title | escape }}">
+          <div class="tat-panel__head">
+            <span>{{ section.settings.panel_title | escape }}</span>
+            <span class="tat-panel__live"><i aria-hidden="true"></i>Live</span>
+          </div>
+          <ul class="tat-panel__rows">
+            {%- for block in section.blocks -%}
+              <li class="tat-reading tat-reading--{{ block.settings.state }}" {{ block.shopify_attributes }}>
+                <span class="tat-reading__name">{{ block.settings.name | escape }}</span>
+                <span class="tat-reading__value">{{ block.settings.value | escape }}</span>
+              </li>
+            {%- endfor -%}
+          </ul>
+          {%- if section.settings.note != blank -%}<p class="tat-panel__note">{{ section.settings.note | escape }}</p>{%- endif -%}
+        </div>
       </div>
-      <ul class="tat-panel__grid">
-        {%- for block in section.blocks -%}
-          <li class="tat-reading tat-reading--{{ block.settings.state }}" {{ block.shopify_attributes }}>
-            <span class="tat-reading__name">{{ block.settings.name | escape }}</span>
-            <span class="tat-reading__meta">{{ block.settings.meta | escape }}</span>
-            <span class="tat-reading__value">{{ block.settings.value | escape }}</span>
-          </li>
-        {%- endfor -%}
-      </ul>
-      <div class="tat-panel__foot">
-        {%- if section.settings.tag1_title != blank -%}<div><strong>{{ section.settings.tag1_title | escape }}</strong><span>{{ section.settings.tag1_text | escape }}</span></div>{%- endif -%}
-        {%- if section.settings.tag2_title != blank -%}<div><strong>{{ section.settings.tag2_title | escape }}</strong><span>{{ section.settings.tag2_text | escape }}</span></div>{%- endif -%}
+    {%- else -%}
+      <div class="tat-panel" aria-label="{{ section.settings.panel_title | escape }}">
+        <div class="tat-panel__head">
+          <span>{{ section.settings.panel_title | escape }} &middot; {{ section.blocks.size }} sensors</span>
+          <span class="tat-panel__live"><i aria-hidden="true"></i>Live</span>
+        </div>
+        <ul class="tat-panel__grid">
+          {%- for block in section.blocks -%}
+            <li class="tat-reading tat-reading--{{ block.settings.state }}" {{ block.shopify_attributes }}>
+              <span class="tat-reading__name">{{ block.settings.name | escape }}</span>
+              <span class="tat-reading__meta">{{ block.settings.meta | escape }}</span>
+              <span class="tat-reading__value">{{ block.settings.value | escape }}</span>
+            </li>
+          {%- endfor -%}
+        </ul>
+        <div class="tat-panel__foot">
+          {%- if section.settings.tag1_title != blank -%}<div><strong>{{ section.settings.tag1_title | escape }}</strong><span>{{ section.settings.tag1_text | escape }}</span></div>{%- endif -%}
+          {%- if section.settings.tag2_title != blank -%}<div><strong>{{ section.settings.tag2_title | escape }}</strong><span>{{ section.settings.tag2_text | escape }}</span></div>{%- endif -%}
+        </div>
+        {%- if section.settings.note != blank -%}<p class="tat-panel__note">{{ section.settings.note | escape }}</p>{%- endif -%}
       </div>
-      {%- if section.settings.note != blank -%}<p class="tat-panel__note">{{ section.settings.note | escape }}</p>{%- endif -%}
-    </div>
+    {%- endif -%}
   </div>
 </section>
 
@@ -52,6 +82,11 @@
   "tag": "div",
   "max_blocks": 9,
   "settings": [
+    { "type": "select", "id": "layout", "label": "Layout", "default": "panel", "options": [
+      { "value": "panel", "label": "Readings panel" },
+      { "value": "visual", "label": "Photo with readings card" }
+    ] },
+    { "type": "image_picker", "id": "image", "label": "Photo (photo layout)", "info": "e.g. a kitchen or cold room. Add alt text in Files." },
     { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "Wireless temperature sensors and data loggers" },
     { "type": "text", "id": "heading", "label": "Heading", "default": "Wireless temperature monitoring systems with 24/7 logs and instant alerts" },
     { "type": "textarea", "id": "text", "label": "Text" },

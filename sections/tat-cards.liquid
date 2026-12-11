@@ -17,9 +17,11 @@
         {%- endif -%}
           {%- if block.settings.image != blank -%}
             <div class="tat-card__media">{{ block.settings.image | image_url: width: 800 | image_tag: loading: 'lazy', sizes: '(min-width: 990px) 400px, 100vw', widths: '400, 600, 800' }}</div>
+          {%- elsif section.settings.show_media -%}
+            <div class="tat-card__media">{{ 'image' | placeholder_svg_tag: 'placeholder-svg' }}</div>
           {%- endif -%}
           <div class="tat-card__body">
-            {%- if block.settings.image == blank and block.settings.icon != 'none' -%}
+            {%- if block.settings.image == blank and section.settings.show_media == false and block.settings.icon != 'none' -%}
               <div class="tat-card__icon">{% render 'tat-icon', name: block.settings.icon %}</div>
             {%- endif -%}
             {%- if block.settings.tag != blank -%}<span class="tat-card__tag">{{ block.settings.tag | escape }}</span>{%- endif -%}
@@ -47,6 +49,7 @@
     { "type": "text", "id": "view_all_label", "label": "Header link label" },
     { "type": "url", "id": "view_all_link", "label": "Header link" },
     { "type": "checkbox", "id": "alt_bg", "label": "Light blue background", "default": false },
+    { "type": "checkbox", "id": "show_media", "label": "Image on every card", "info": "Shows a placeholder until an image is chosen (visual layout).", "default": false },
     { "type": "range", "id": "columns", "label": "Columns (desktop)", "min": 2, "max": 4, "step": 1, "default": 3 }
   ],
   "blocks": [
